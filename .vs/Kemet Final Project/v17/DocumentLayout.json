@@ -1,12 +1,165 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|c:\\users\\youssef\\desktop\\c# programs\\asp.net\\api\\kemet final project\\kemet.businesslayer\\models\\jobs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|solutionrelative:kemet.businesslayer\\models\\jobs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|c:\\users\\youssef\\desktop\\c# programs\\asp.net\\api\\kemet final project\\kemet.businesslayer\\models\\paymentmethod.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|solutionrelative:kemet.businesslayer\\models\\paymentmethod.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|c:\\users\\youssef\\desktop\\c# programs\\asp.net\\api\\kemet final project\\kemet.businesslayer\\models\\payment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|solutionrelative:kemet.businesslayer\\models\\payment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|c:\\users\\youssef\\desktop\\c# programs\\asp.net\\api\\kemet final project\\kemet.businesslayer\\models\\inquiry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|solutionrelative:kemet.businesslayer\\models\\inquiry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|c:\\users\\youssef\\desktop\\c# programs\\asp.net\\api\\kemet final project\\kemet.businesslayer\\models\\freelancerjobs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|solutionrelative:kemet.businesslayer\\models\\freelancerjobs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|c:\\users\\youssef\\desktop\\c# programs\\asp.net\\api\\kemet final project\\kemet.businesslayer\\models\\customersupportinquiry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|solutionrelative:kemet.businesslayer\\models\\customersupportinquiry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|c:\\users\\youssef\\desktop\\c# programs\\asp.net\\api\\kemet final project\\kemet.businesslayer\\models\\communitypost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|solutionrelative:kemet.businesslayer\\models\\communitypost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|c:\\users\\youssef\\desktop\\c# programs\\asp.net\\api\\kemet final project\\kemet.businesslayer\\models\\chat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|solutionrelative:kemet.businesslayer\\models\\chat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|c:\\users\\youssef\\desktop\\c# programs\\asp.net\\api\\kemet final project\\kemet.businesslayer\\models\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|solutionrelative:kemet.businesslayer\\models\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 1,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedHeight": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PaymentMethod.cs",
+              "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\PaymentMethod.cs",
+              "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\PaymentMethod.cs",
+              "ToolTip": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\PaymentMethod.cs",
+              "RelativeToolTip": "Kemet.BusinessLayer\\Models\\PaymentMethod.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-03T21:39:23.431Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Payment.cs",
+              "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Payment.cs",
+              "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\Payment.cs",
+              "ToolTip": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Payment.cs",
+              "RelativeToolTip": "Kemet.BusinessLayer\\Models\\Payment.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-03T21:38:34.131Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Jobs.cs",
+              "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Jobs.cs",
+              "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\Jobs.cs",
+              "ToolTip": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Jobs.cs",
+              "RelativeToolTip": "Kemet.BusinessLayer\\Models\\Jobs.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-03T21:37:13.44Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Inquiry.cs",
+              "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Inquiry.cs",
+              "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\Inquiry.cs",
+              "ToolTip": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Inquiry.cs",
+              "RelativeToolTip": "Kemet.BusinessLayer\\Models\\Inquiry.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-03T21:34:00.6Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "FreelancerJobs.cs",
+              "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\FreelancerJobs.cs",
+              "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\FreelancerJobs.cs",
+              "ToolTip": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\FreelancerJobs.cs",
+              "RelativeToolTip": "Kemet.BusinessLayer\\Models\\FreelancerJobs.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-03T21:33:16.431Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CustomerSupportInquiry.cs",
+              "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\CustomerSupportInquiry.cs",
+              "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\CustomerSupportInquiry.cs",
+              "ToolTip": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\CustomerSupportInquiry.cs",
+              "RelativeToolTip": "Kemet.BusinessLayer\\Models\\CustomerSupportInquiry.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-03T21:31:08.611Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CommunityPost.cs",
+              "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\CommunityPost.cs",
+              "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\CommunityPost.cs",
+              "ToolTip": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\CommunityPost.cs",
+              "RelativeToolTip": "Kemet.BusinessLayer\\Models\\CommunityPost.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-03T21:30:41.29Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Chat.cs",
+              "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Chat.cs",
+              "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\Chat.cs",
+              "ToolTip": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Chat.cs",
+              "RelativeToolTip": "Kemet.BusinessLayer\\Models\\Chat.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-03T21:26:32.821Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Booking.cs",
+              "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Booking.cs",
+              "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\Booking.cs",
+              "ToolTip": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Booking.cs",
+              "RelativeToolTip": "Kemet.BusinessLayer\\Models\\Booking.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-03T21:22:23.008Z"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

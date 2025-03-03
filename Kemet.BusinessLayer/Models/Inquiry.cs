@@ -1,0 +1,20 @@
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using System.ComponentModel.DataAnnotations;
+
+namespace newMVC_Revision.Models
+{
+    public class Inquiry
+    {
+        [Key]
+        public int Id { get; set; }
+        public int? CategoryInquiryId { get; set; }
+
+        [StringLength(50)]
+        public string InquiryName { get; set; }
+
+        // Self-referencing relationship
+        [ForeignKey("CategoryInquiryId")]
+        public Inquiry ParentInquiry { get; set; }
+        public ICollection<Inquiry> SubInquiries { get; set; } = new HashSet<Inquiry>();
+    }
+}
