@@ -1,53 +1,12 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\",
-  "Documents": [
-    {
-      "AbsoluteMoniker": "D:0:0:{561EC49C-0D32-4483-830F-D36015C4EC7B}|Kemet Final Project\\Kemet Final Project.csproj|c:\\users\\youssef\\desktop\\c# programs\\asp.net\\api\\kemet final project\\kemet final project\\.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}",
-      "RelativeMoniker": "D:0:0:{561EC49C-0D32-4483-830F-D36015C4EC7B}|Kemet Final Project\\Kemet Final Project.csproj|solutionrelative:kemet final project\\.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{561EC49C-0D32-4483-830F-D36015C4EC7B}|Kemet Final Project\\Kemet Final Project.csproj|c:\\users\\youssef\\desktop\\c# programs\\asp.net\\api\\kemet final project\\kemet final project\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{561EC49C-0D32-4483-830F-D36015C4EC7B}|Kemet Final Project\\Kemet Final Project.csproj|solutionrelative:kemet final project\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    }
-  ],
+  "Documents": [],
   "DocumentGroupContainers": [
     {
       "Orientation": 1,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": [
-        {
-          "DockedHeight": 305,
-          "SelectedChildIndex": 0,
-          "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": ".gitignore",
-              "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet Final Project\\.gitignore",
-              "RelativeDocumentMoniker": "Kemet Final Project\\.gitignore",
-              "ToolTip": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet Final Project\\.gitignore",
-              "RelativeToolTip": "Kemet Final Project\\.gitignore",
-              "ViewState": "AgIAAHUBAAAAAAAAAAAuwI8BAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2025-03-03T19:52:43.249Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "launchSettings.json",
-              "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet Final Project\\Properties\\launchSettings.json",
-              "RelativeDocumentMoniker": "Kemet Final Project\\Properties\\launchSettings.json",
-              "ToolTip": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet Final Project\\Properties\\launchSettings.json",
-              "RelativeToolTip": "Kemet Final Project\\Properties\\launchSettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-03-03T19:49:37.722Z"
-            }
-          ]
-        }
-      ]
+      "DocumentGroups": []
     }
   ]
 }
