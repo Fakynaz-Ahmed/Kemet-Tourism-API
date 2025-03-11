@@ -10,3 +10,4 @@ C:\Users\Youssef\Desktop\c# Programs\ASP.Net\API\Kemet Final Project\Kemet.Busin
 C:\Users\Youssef\Desktop\c# Programs\ASP.Net\API\Kemet Final Project\Kemet.BusinessLayer\obj\Debug\net9.0\refint\Kemet.BusinessLayer.dll
 C:\Users\Youssef\Desktop\c# Programs\ASP.Net\API\Kemet Final Project\Kemet.BusinessLayer\obj\Debug\net9.0\Kemet.BusinessLayer.pdb
 C:\Users\Youssef\Desktop\c# Programs\ASP.Net\API\Kemet Final Project\Kemet.BusinessLayer\obj\Debug\net9.0\ref\Kemet.BusinessLayer.dll
+C:\Users\Youssef\Desktop\c# Programs\ASP.Net\API\Kemet Final Project\Kemet.BusinessLayer\obj\Debug\net9.0\Kemet.BusinessLayer.csproj.AssemblyReference.cache

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace KemetModels
+namespace Kemet.BusinessLayer.Models
 {
     public enum ReactionType
     {

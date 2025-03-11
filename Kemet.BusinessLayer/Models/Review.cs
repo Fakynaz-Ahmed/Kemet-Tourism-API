@@ -1,12 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
 
-namespace KemetModels
+namespace Kemet.BusinessLayer.Models
 {
     public class Review
     {
@@ -14,8 +8,8 @@ namespace KemetModels
         public int Rating { get; set; }
         public string Comment { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.Now;
-        public int? UserId { get; set; }    // depends on "Users" table
-        public User User { get; set; }
+        public string? UserId { get; set; }    // depends on "Users" table
+        public ApplicationUser User { get; set; }
         public int? BookingId { get; set; }  //depends on "Booking" table
         public Booking Booking { get; set; }
         

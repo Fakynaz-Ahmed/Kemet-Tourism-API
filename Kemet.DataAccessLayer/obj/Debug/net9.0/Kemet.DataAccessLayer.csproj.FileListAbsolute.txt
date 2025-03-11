@@ -10,3 +10,7 @@ C:\Users\Youssef\Desktop\c# Programs\ASP.Net\API\Kemet Final Project\Kemet.DataA
 C:\Users\Youssef\Desktop\c# Programs\ASP.Net\API\Kemet Final Project\Kemet.DataAccessLayer\obj\Debug\net9.0\refint\Kemet.DataAccessLayer.dll
 C:\Users\Youssef\Desktop\c# Programs\ASP.Net\API\Kemet Final Project\Kemet.DataAccessLayer\obj\Debug\net9.0\Kemet.DataAccessLayer.pdb
 C:\Users\Youssef\Desktop\c# Programs\ASP.Net\API\Kemet Final Project\Kemet.DataAccessLayer\obj\Debug\net9.0\ref\Kemet.DataAccessLayer.dll
+C:\Users\Youssef\Desktop\c# Programs\ASP.Net\API\Kemet Final Project\Kemet.DataAccessLayer\obj\Debug\net9.0\Kemet.DataAccessLayer.csproj.AssemblyReference.cache
+C:\Users\Youssef\Desktop\c# Programs\ASP.Net\API\Kemet Final Project\Kemet.DataAccessLayer\bin\Debug\net9.0\Kemet.BusinessLayer.dll
+C:\Users\Youssef\Desktop\c# Programs\ASP.Net\API\Kemet Final Project\Kemet.DataAccessLayer\bin\Debug\net9.0\Kemet.BusinessLayer.pdb
+C:\Users\Youssef\Desktop\c# Programs\ASP.Net\API\Kemet Final Project\Kemet.DataAccessLayer\obj\Debug\net9.0\Kemet.Da.930A7372.Up2Date

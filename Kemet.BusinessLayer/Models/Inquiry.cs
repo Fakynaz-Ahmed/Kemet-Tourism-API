@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
 
-namespace newMVC_Revision.Models
+namespace Kemet.BusinessLayer.Models
 {
     public class Inquiry
     {
