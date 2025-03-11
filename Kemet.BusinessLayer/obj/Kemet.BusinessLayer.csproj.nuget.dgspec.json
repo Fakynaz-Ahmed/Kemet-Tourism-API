@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj": {}
+    "P:\\.NET course_CLS\\FinalProject\\Kemet\\Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj": {
+    "P:\\.NET course_CLS\\FinalProject\\Kemet\\Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj",
+        "projectUniqueName": "P:\\.NET course_CLS\\FinalProject\\Kemet\\Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj",
         "projectName": "Kemet.BusinessLayer",
-        "projectPath": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj",
-        "packagesPath": "C:\\Users\\Youssef\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\obj\\",
+        "projectPath": "P:\\.NET course_CLS\\FinalProject\\Kemet\\Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj",
+        "packagesPath": "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\",
+        "outputPath": "P:\\.NET course_CLS\\FinalProject\\Kemet\\Kemet.BusinessLayer\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Youssef\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\AHMED MAHMOUD\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -42,9 +42,9 @@
         "restoreAuditProperties": {
           "enableAudit": "true",
           "auditLevel": "low",
-          "auditMode": "direct"
+          "auditMode": "all"
         },
-        "SdkAnalysisLevel": "9.0.200"
+        "SdkAnalysisLevel": "9.0.100"
       },
       "frameworks": {
         "net9.0": {
@@ -71,7 +71,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.200/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.100/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
