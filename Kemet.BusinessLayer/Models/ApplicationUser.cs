@@ -42,7 +42,7 @@ namespace Kemet.BusinessLayer.Models
         public virtual ICollection<Chat> TouristChats { get; set; } = new HashSet<Chat>();
 
         public virtual ICollection<Chat> UserChats { get; set; } = new HashSet<Chat>();
-        public virtual ICollection<Review> Reviews{ get; set; } = new HashSet<Review>();
+       // public virtual ICollection<Review> Reviews{ get; set; } = new HashSet<Review>();
         public virtual ICollection<Post> Posts { get; set; } = new HashSet<Post>();
         public virtual ICollection<CustomerSupportInquiry> CustomerSupportInquiries{ get; set; } = new HashSet<CustomerSupportInquiry>();
 
