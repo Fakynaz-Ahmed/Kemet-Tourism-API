@@ -9,12 +9,12 @@ public class Chat
     public int Id { get; set; }
 
 
-    [ForeignKey("TouristId")]
+    [ForeignKey("Tourist")]
     public string TouristId { get; set; }
     public ApplicationUser Tourist { get; set; }
 
 
-    [ForeignKey("UserId")]
+    [ForeignKey("User")]
     public string UserId { get; set; }
 
     public ApplicationUser User { get; set; }

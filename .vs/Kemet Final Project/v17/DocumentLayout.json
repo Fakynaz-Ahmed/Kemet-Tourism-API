@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|c:\\users\\youssef\\desktop\\c# programs\\asp.net\\api\\kemet final project\\kemet.businesslayer\\models\\applicationuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|solutionrelative:kemet.businesslayer\\models\\applicationuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|c:\\users\\youssef\\desktop\\c# programs\\asp.net\\api\\kemet final project\\kemet.businesslayer\\models\\chat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|solutionrelative:kemet.businesslayer\\models\\chat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -73,10 +77,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|c:\\users\\youssef\\desktop\\c# programs\\asp.net\\api\\kemet final project\\kemet.businesslayer\\models\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|solutionrelative:kemet.businesslayer\\models\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|c:\\users\\youssef\\desktop\\c# programs\\asp.net\\api\\kemet final project\\kemet.businesslayer\\models\\applicationuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BCD0EE1E-3F67-4937-A820-BE62E10CF22D}|Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj|solutionrelative:kemet.businesslayer\\models\\applicationuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -90,20 +90,7 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "KemetContext.cs",
-              "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.DataAccessLayer\\Context\\KemetContext.cs",
-              "RelativeDocumentMoniker": "Kemet.DataAccessLayer\\Context\\KemetContext.cs",
-              "ToolTip": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.DataAccessLayer\\Context\\KemetContext.cs",
-              "RelativeToolTip": "Kemet.DataAccessLayer\\Context\\KemetContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-11T22:18:19.625Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "UserLanguage.cs",
               "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\UserLanguage.cs",
               "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\UserLanguage.cs",
@@ -111,12 +98,11 @@
               "RelativeToolTip": "Kemet.BusinessLayer\\Models\\UserLanguage.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-11T22:17:23.76Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-11T22:17:23.76Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Status.cs",
               "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Status.cs",
               "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\Status.cs",
@@ -124,12 +110,11 @@
               "RelativeToolTip": "Kemet.BusinessLayer\\Models\\Status.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-11T22:17:21.571Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-11T22:17:21.571Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "ServiceType.cs",
               "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\ServiceType.cs",
               "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\ServiceType.cs",
@@ -137,12 +122,11 @@
               "RelativeToolTip": "Kemet.BusinessLayer\\Models\\ServiceType.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-11T22:17:15.563Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-11T22:17:15.563Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "ServiceProvider.cs",
               "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\ServiceProvider.cs",
               "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\ServiceProvider.cs",
@@ -150,12 +134,11 @@
               "RelativeToolTip": "Kemet.BusinessLayer\\Models\\ServiceProvider.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-11T22:17:07.162Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-11T22:17:07.162Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "Service.cs",
               "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Service.cs",
               "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\Service.cs",
@@ -163,12 +146,11 @@
               "RelativeToolTip": "Kemet.BusinessLayer\\Models\\Service.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-11T22:16:59.675Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-11T22:16:59.675Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "Seen.cs",
               "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Seen.cs",
               "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\Seen.cs",
@@ -176,12 +158,11 @@
               "RelativeToolTip": "Kemet.BusinessLayer\\Models\\Seen.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwAoAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-11T22:16:51.345Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-11T22:16:51.345Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "Review.cs",
               "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Review.cs",
               "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\Review.cs",
@@ -189,25 +170,49 @@
               "RelativeToolTip": "Kemet.BusinessLayer\\Models\\Review.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-11T22:16:42.292Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-11T22:16:42.292Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Chat.cs",
               "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Chat.cs",
               "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\Chat.cs",
               "ToolTip": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Chat.cs",
               "RelativeToolTip": "Kemet.BusinessLayer\\Models\\Chat.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAUwBIAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAABEAAAAAAAAAAAA0wBIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-03-11T22:12:31.478Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 0,
+              "Title": "ApplicationUser.cs",
+              "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\ApplicationUser.cs",
+              "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\ApplicationUser.cs",
+              "ToolTip": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\ApplicationUser.cs",
+              "RelativeToolTip": "Kemet.BusinessLayer\\Models\\ApplicationUser.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-11T22:11:54.188Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "KemetContext.cs",
+              "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.DataAccessLayer\\Context\\KemetContext.cs",
+              "RelativeDocumentMoniker": "Kemet.DataAccessLayer\\Context\\KemetContext.cs",
+              "ToolTip": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.DataAccessLayer\\Context\\KemetContext.cs",
+              "RelativeToolTip": "Kemet.DataAccessLayer\\Context\\KemetContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-11T22:18:19.625Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
               "Title": "ReactionType.cs",
               "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\ReactionType.cs",
               "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\ReactionType.cs",
@@ -215,12 +220,11 @@
               "RelativeToolTip": "Kemet.BusinessLayer\\Models\\ReactionType.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-11T22:16:25.194Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-11T22:16:25.194Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "Reaction.cs",
               "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Reaction.cs",
               "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\Reaction.cs",
@@ -228,12 +232,11 @@
               "RelativeToolTip": "Kemet.BusinessLayer\\Models\\Reaction.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-11T22:16:08.523Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-11T22:16:08.523Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "PaymentMethod.cs",
               "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\PaymentMethod.cs",
               "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\PaymentMethod.cs",
@@ -241,12 +244,11 @@
               "RelativeToolTip": "Kemet.BusinessLayer\\Models\\PaymentMethod.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-11T22:16:02.1Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-11T22:16:02.1Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "Payment.cs",
               "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Payment.cs",
               "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\Payment.cs",
@@ -254,12 +256,11 @@
               "RelativeToolTip": "Kemet.BusinessLayer\\Models\\Payment.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-11T22:15:58.656Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-11T22:15:58.656Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "Language.cs",
               "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Language.cs",
               "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\Language.cs",
@@ -267,12 +268,11 @@
               "RelativeToolTip": "Kemet.BusinessLayer\\Models\\Language.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-11T22:15:52.96Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-11T22:15:52.96Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "Jobs.cs",
               "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Jobs.cs",
               "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\Jobs.cs",
@@ -280,12 +280,11 @@
               "RelativeToolTip": "Kemet.BusinessLayer\\Models\\Jobs.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-11T22:15:48.326Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-11T22:15:48.326Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 16,
               "Title": "FreelancerJobs.cs",
               "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\FreelancerJobs.cs",
               "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\FreelancerJobs.cs",
@@ -293,12 +292,11 @@
               "RelativeToolTip": "Kemet.BusinessLayer\\Models\\FreelancerJobs.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-11T22:14:33.227Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-11T22:14:33.227Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 17,
               "Title": "CustomerSupportInquiry.cs",
               "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\CustomerSupportInquiry.cs",
               "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\CustomerSupportInquiry.cs",
@@ -306,12 +304,11 @@
               "RelativeToolTip": "Kemet.BusinessLayer\\Models\\CustomerSupportInquiry.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-11T22:14:14.038Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-11T22:14:14.038Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 18,
               "Title": "Booking.cs",
               "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\Booking.cs",
               "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\Booking.cs",
@@ -319,21 +316,7 @@
               "RelativeToolTip": "Kemet.BusinessLayer\\Models\\Booking.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-11T22:12:01.159Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "ApplicationUser.cs",
-              "DocumentMoniker": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\ApplicationUser.cs",
-              "RelativeDocumentMoniker": "Kemet.BusinessLayer\\Models\\ApplicationUser.cs",
-              "ToolTip": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Models\\ApplicationUser.cs",
-              "RelativeToolTip": "Kemet.BusinessLayer\\Models\\ApplicationUser.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-11T22:11:54.188Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-03-11T22:12:01.159Z"
             }
           ]
         }

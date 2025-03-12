@@ -1,11 +1,12 @@
 ﻿
 using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Kemet.BusinessLayer.Models
 {
     public class ApplicationUser : IdentityUser
     {
-   
+
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string Bio { get; set; }
@@ -14,8 +15,7 @@ namespace Kemet.BusinessLayer.Models
         public string CertificateTitle { get; set; }
         public string CertificateImage { get; set; }
 
-        public int? StatusId { get; set; }
-        public Status Status { get; set; }
+        public Status? Status { get; set; }
 
         public int? ExperienceYears { get; set; }
         public TimeSpan? WorkingStart { get; set; }
@@ -26,15 +26,25 @@ namespace Kemet.BusinessLayer.Models
         public DateTime? CreateAt { get; set; }
         public string WorkingDays { get; set; }
         public string Documents { get; set; }
-        
-        public int? ApprovedBy { get; set; }        
-        public ApplicationUser Approved{ get; set; }
+        public ServiceProvider ServiceProvider { get; set; }
+
+        [ForeignKey("Approved")]
+        public int? ApprovedBy { get; set; }
+        public ApplicationUser Approved { get; set; }
         public ICollection<ApplicationUser> ApprovedUsers { get; set; } = new List<ApplicationUser>();
 
         public ICollection<UserLanguage> Languages { get; set; } = new List<UserLanguage>();
 
-        public ServiceProvider ServiceProvider { get; set; }
 
-        public ICollection<Service> Services { get; set; }
+        public ICollection<Service> Services { get; set; } = new HashSet<Service>();
+        public ICollection<UserLanguage> UserLanguages { get; set; } = new HashSet<UserLanguage>();
+
+        public virtual ICollection<Chat> TouristChats { get; set; } = new HashSet<Chat>();
+
+        public virtual ICollection<Chat> UserChats { get; set; } = new HashSet<Chat>();
+        public virtual ICollection<Review> Reviews{ get; set; } = new HashSet<Review>();
+        public virtual ICollection<Post> Posts { get; set; } = new HashSet<Post>();
+        public virtual ICollection<CustomerSupportInquiry> CustomerSupportInquiries{ get; set; } = new HashSet<CustomerSupportInquiry>();
+
     }
 }
