@@ -16,5 +16,8 @@ namespace Kemet.BusinessLayer.Models
         [ForeignKey("CategoryInquiryId")]
         public Inquiry ParentInquiry { get; set; }
         public ICollection<Inquiry> SubInquiries { get; set; } = new HashSet<Inquiry>();
+        public ICollection<CustomerSupportInquiry> CustomerSupportInquiries { get; set; } = new HashSet<CustomerSupportInquiry>();
+
+
     }
 }
