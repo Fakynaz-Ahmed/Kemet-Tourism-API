@@ -21,7 +21,7 @@ public class Chat
 
 
     public int BookingId { get; set; }
-    public virtual Booking Booking { get; set; }
+    public  Booking Booking { get; set; }
 
     
     [StringLength(1000)]

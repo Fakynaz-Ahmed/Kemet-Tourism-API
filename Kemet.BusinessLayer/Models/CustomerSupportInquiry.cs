@@ -8,23 +8,19 @@ namespace Kemet.BusinessLayer.Models
         [Key]
         public int Id { get; set; }
 
-        public int UserId { get; set; }
+        public string UserId { get; set; }
+        [ForeignKey("UserId")]
+        public ApplicationUser User { get; set; }
 
         [StringLength(4000)]
         public string Message { get; set; }
 
         public DateTime SubmissionDate { get; set; } = DateTime.Now;
 
-        public int? StatusId { get; set; } = 1;
+        public Status Status { get; set; }
+
         public int InquiryId { get; set; }
-
-        //[ForeignKey("UserId")]
-        //public virtual User User { get; set; }
-
-        //[ForeignKey("StatusId")]
-        //public virtual Status Status { get; set; }
-
-        //[ForeignKey("InquiryId")]
-        //public virtual Inquiry Inquiry { get; set; }
+        [ForeignKey("InquiryId")]
+        public Inquiry Inquiry { get; set; }
     }
 }
