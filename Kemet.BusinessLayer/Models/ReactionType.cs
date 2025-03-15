@@ -9,12 +9,12 @@ namespace Kemet.BusinessLayer.Models
     public enum ReactionType
     {
         Like = 1,
-        Dislike = 2,
-        Love = 3,
-        Haha = 4,
-        Wow = 5,
-        Sad = 6,
-        Angry = 7
+        Dislike,
+        Love,
+        Haha,
+        Wow,
+        Sad,
+        Angry
         
     }
 }
