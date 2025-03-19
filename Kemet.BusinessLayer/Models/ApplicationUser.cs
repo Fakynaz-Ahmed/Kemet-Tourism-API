@@ -35,16 +35,18 @@ namespace Kemet.BusinessLayer.Models
 
         public ICollection<UserLanguage> Languages { get; set; } = new List<UserLanguage>();
 
-
-        public ICollection<Service> Services { get; set; } = new HashSet<Service>();
+        public ICollection<Service> ApprovedServices { get; set; } = new HashSet<Service>();
+        public ICollection<Service> ProvidedServices { get; set; } = new HashSet<Service>();
         public ICollection<UserLanguage> UserLanguages { get; set; } = new HashSet<UserLanguage>();
 
-        public virtual ICollection<Chat> TouristChats { get; set; } = new HashSet<Chat>();
+        public ICollection<Chat> TouristChats { get; set; } = new HashSet<Chat>();
 
-        public virtual ICollection<Chat> UserChats { get; set; } = new HashSet<Chat>();
+        public ICollection<Chat> UserChats { get; set; } = new HashSet<Chat>();
        // public virtual ICollection<Review> Reviews{ get; set; } = new HashSet<Review>();
-        public virtual ICollection<Post> Posts { get; set; } = new HashSet<Post>();
-        public virtual ICollection<CustomerSupportInquiry> CustomerSupportInquiries{ get; set; } = new HashSet<CustomerSupportInquiry>();
+        public ICollection<Post> Posts { get; set; } = new HashSet<Post>();
+        public ICollection<CustomerSupportInquiry> CustomerSupportInquiries{ get; set; } = new HashSet<CustomerSupportInquiry>();
+        
+        public ICollection<Booking> Bookings{ get; set; } = new HashSet<Booking>();
 
     }
 }

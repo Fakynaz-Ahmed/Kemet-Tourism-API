@@ -6,7 +6,7 @@ namespace Kemet.BusinessLayer.Models;
 public class Chat
 {
     [Key]
-    public int Id { get; set; }
+    public int Id { get; set; } 
 
 
     [ForeignKey("Tourist")]
@@ -18,16 +18,6 @@ public class Chat
     public string UserId { get; set; }
 
     public ApplicationUser User { get; set; }
-
-
-    public int BookingId { get; set; }
-    public  Booking Booking { get; set; }
-
+    public ICollection<Message> Messages { get; set; } = new HashSet<Message>();
     
-    [StringLength(1000)]
-    public string MessageText { get; set; }
-    public bool IsRead { get; set; } 
-    public DateTime SentAt { get; set; } = DateTime.Now;
-
-
 }

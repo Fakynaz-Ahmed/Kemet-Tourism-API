@@ -7,7 +7,7 @@ namespace Kemet.BusinessLayer.Models
     public class Reaction
     {
         public int Id { get; set; }
-        public ReactionType Type { get; set; }  //enum to store react values 
+        public bool ? Type { get; set; }  
 
         [ForeignKey("User")]
         public string? UserId { get; set; }
