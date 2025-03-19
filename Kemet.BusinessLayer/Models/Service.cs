@@ -9,14 +9,11 @@ namespace Kemet.BusinessLayer.Models
         public int Id { get; set; }
         public string Name { get; set; }
 
-        [ForeignKey("User")]
-        public string UserId { get; set; }
-        public ApplicationUser User { get; set; }
+        public string ProviderId { get; set; }
+        public ApplicationUser Provider{ get; set; }
 
         public ServiceType ServiceType { get; set; }
 
-
-        [ForeignKey("Admin")]
         public string ApprovedById { get; set; }
         public ApplicationUser ApprovedBy { get; set; }
 
@@ -56,7 +53,7 @@ namespace Kemet.BusinessLayer.Models
         public int? Amount { get; set; }
 
         public ICollection<Booking> Bookings { get; set; } = new HashSet<Booking>();
-        //public ICollection<PlaceTrip> PlaceTrips { get; set; } = new HashSet<PlaceTrip>();
+        public ICollection<PlaceTrip> PlaceTrips { get; set; } = new HashSet<PlaceTrip>();
 
     }
 }

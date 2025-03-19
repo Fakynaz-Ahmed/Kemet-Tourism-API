@@ -1,5 +1,7 @@
 ﻿
 
+using System.ComponentModel.DataAnnotations.Schema;
+
 namespace Kemet.BusinessLayer.Models
 {
     public class Review
@@ -8,9 +10,13 @@ namespace Kemet.BusinessLayer.Models
         public int Rating { get; set; }
         public string Comment { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.Now;
-        public string? UserId { get; set; }    // depends on "Users" table
-        public ApplicationUser User { get; set; }
-        public int? BookingId { get; set; }  //depends on "Booking" table
+
+
+        [ForeignKey("Tourist")]
+        public string? TouristId { get; set; }    
+        public ApplicationUser Tourist { get; set; }
+        
+        public int BookingId { get; set; }  
         public Booking Booking { get; set; }
         
     }

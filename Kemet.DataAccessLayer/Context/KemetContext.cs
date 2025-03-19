@@ -1,7 +1,7 @@
 ﻿using Kemet.BusinessLayer.Models;
+using Kemet.DataAccessLayer.Cofiguration;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using System.Reflection.Emit;
 
 namespace Kemet.DataAccessLayer.Context
 {
@@ -12,6 +12,9 @@ namespace Kemet.DataAccessLayer.Context
         {
             builder.Entity<UserLanguage>()
                 .HasKey(ul => new { ul.UserId, ul.Language });
+
+            builder.ApplyConfiguration<PlaceTrip>(new PlaceTripConfiguration());
+            builder.ApplyConfiguration<Service>(new ServiceConfiguration());
         }
     }
 }
