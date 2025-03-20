@@ -598,7 +598,7 @@ namespace Kemet.DataAccessLayer.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("CustomerSupportInquiries");
+                    b.ToTable("Tickets");
                 });
 
             modelBuilder.Entity("Kemet.BusinessLayer.Models.UserLanguage", b =>
