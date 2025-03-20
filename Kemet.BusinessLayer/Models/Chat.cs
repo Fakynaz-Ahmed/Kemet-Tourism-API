@@ -1,11 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
-using System.ComponentModel.DataAnnotations;
 
 namespace Kemet.BusinessLayer.Models;
 
 public class Chat
 {
-    [Key]
     public int Id { get; set; } 
 
 
@@ -19,5 +17,4 @@ public class Chat
 
     public ApplicationUser User { get; set; }
     public ICollection<Message> Messages { get; set; } = new HashSet<Message>();
-    
 }

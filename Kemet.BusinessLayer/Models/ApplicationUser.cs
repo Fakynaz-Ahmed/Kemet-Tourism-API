@@ -12,6 +12,7 @@ namespace Kemet.BusinessLayer.Models
         public string Bio { get; set; }
         public string Country { get; set; }
         public string SSN { get; set; }
+        public string? ProfilePicture { get; set; }
         public string CertificateTitle { get; set; }
         public string CertificateImage { get; set; }
 
@@ -29,11 +30,9 @@ namespace Kemet.BusinessLayer.Models
         public ServiceProvider ServiceProvider { get; set; }
 
         [ForeignKey("Approved")]
-        public int? ApprovedBy { get; set; }
+        public string? ApprovedBy { get; set; }
         public ApplicationUser Approved { get; set; }
         public ICollection<ApplicationUser> ApprovedUsers { get; set; } = new List<ApplicationUser>();
-
-        public ICollection<UserLanguage> Languages { get; set; } = new List<UserLanguage>();
 
         public ICollection<Service> ApprovedServices { get; set; } = new HashSet<Service>();
         public ICollection<Service> ProvidedServices { get; set; } = new HashSet<Service>();
@@ -42,11 +41,13 @@ namespace Kemet.BusinessLayer.Models
         public ICollection<Chat> TouristChats { get; set; } = new HashSet<Chat>();
 
         public ICollection<Chat> UserChats { get; set; } = new HashSet<Chat>();
-       // public virtual ICollection<Review> Reviews{ get; set; } = new HashSet<Review>();
+        // public virtual ICollection<Review> Reviews{ get; set; } = new HashSet<Review>();
         public ICollection<Post> Posts { get; set; } = new HashSet<Post>();
-        public ICollection<CustomerSupportInquiry> CustomerSupportInquiries{ get; set; } = new HashSet<CustomerSupportInquiry>();
-        
-        public ICollection<Booking> Bookings{ get; set; } = new HashSet<Booking>();
+        public ICollection<Ticket> Tickets { get; set; } = new HashSet<Ticket>();
+
+        public ICollection<Booking> Bookings { get; set; } = new HashSet<Booking>();
+        public ICollection<Project> Projects { get; set; } = new HashSet<Project>();
+        public ICollection<Payment> Payments { get; set; } = new HashSet<Payment>();
 
     }
 }

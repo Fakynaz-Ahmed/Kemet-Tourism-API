@@ -15,7 +15,7 @@ namespace Kemet.BusinessLayer.Models
         public bool IsRead { get; set; }
 
         [ForeignKey("Sender")]
-        public int SenderId { get; set; }
+        public string SenderId { get; set; }
         public ApplicationUser Sender { get; set; }
         public DateTime SentAt { get; set; } = DateTime.Now;
     }
