@@ -17,7 +17,7 @@ namespace Kemet.BusinessLayer.Models
 
 
         [ForeignKey("Tourist")]
-        public int TouristId { get; set; }
+        public string TouristId { get; set; }
         
         public ApplicationUser Tourist{ get; set; }
 

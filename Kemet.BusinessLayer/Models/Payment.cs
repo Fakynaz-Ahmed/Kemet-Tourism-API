@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
-using System.ComponentModel.DataAnnotations;
 
 namespace Kemet.BusinessLayer.Models
 {
@@ -9,7 +8,7 @@ namespace Kemet.BusinessLayer.Models
 
         
         [ForeignKey("Tourist")]
-        public int TouristId { get; set; }
+        public string TouristId { get; set; }
         public ApplicationUser Tourist { get; set; }
         
         public int BookingId { get; set; }
