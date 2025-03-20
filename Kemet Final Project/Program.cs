@@ -1,5 +1,10 @@
 
+using Kemet.BusinessLayer.Models;
+using Kemet.DataAccessLayer.Context;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 namespace Kemet_Final_Project
 {
@@ -11,6 +16,11 @@ namespace Kemet_Final_Project
 
             // Add services to the container.
 
+            builder.Services.AddDbContext<KemetContext>(
+                option => option.UseSqlServer(builder.Configuration.GetConnectionString("con"))
+            );
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>().AddEntityFrameworkStores<KemetContext>();
+            
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             //builder.Services.AddOpenApi();

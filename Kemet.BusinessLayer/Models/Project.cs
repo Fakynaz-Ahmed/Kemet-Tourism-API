@@ -5,24 +5,20 @@ namespace Kemet.BusinessLayer.Models
 {
     public class Project
     {
-        [Key]
         public int Id { get; set; }
 
-        [Required]
-        public int UserId { get; set; }
-
-        [Required]
+        [ForeignKey("User")]
+        public string UserId { get; set; }
+        public ApplicationUser User { get; set; }
+        
+        
         [StringLength(200)]
-        public string Images { get; set; }
+        public string? Images { get; set; }
 
         [StringLength(2000)]
         public string? Description { get; set; }
 
-        [Required]
         public DateTime UploadDate { get; set; } = DateTime.Now;
 
-        // Navigation Property
-        [ForeignKey("UserId")]
-        public ApplicationUser User { get; set; }
     }
 }
