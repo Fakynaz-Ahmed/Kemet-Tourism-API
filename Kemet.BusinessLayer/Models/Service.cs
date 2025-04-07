@@ -32,11 +32,6 @@ namespace Kemet.BusinessLayer.Models
         
         [MaxLength(1000)]
         public string Images { get; set; }  // يمكنك تغييرها إلى List<string> لو تستخدم JSON
-
-        
-        [MaxLength(255)]
-        public string Location { get; set; }
-
         public Status Status { get; set; }
 
         public DateTime? StartDate { get; set; }

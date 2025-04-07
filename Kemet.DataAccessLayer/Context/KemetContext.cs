@@ -10,8 +10,6 @@ namespace Kemet.DataAccessLayer.Context
         //public DbSet<ApplicationUser> ApplicationUsers { get; set; }
         public DbSet<Booking> Bookings { get; set; }
         public DbSet<Chat> Chats { get; set; }
-        public DbSet<Ticket> Tickets { get; set; }
-        public DbSet<Inquiry> Inquiries { get; set; }
         public DbSet<Message> Messages { get; set; }
         public DbSet<Payment> Payments { get; set; }
         public DbSet<Place> Places { get; set; }

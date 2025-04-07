@@ -6,7 +6,6 @@ namespace Kemet.BusinessLayer.Models
 {
     public class ApplicationUser : IdentityUser
     {
-
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string Bio { get; set; }
@@ -38,12 +37,11 @@ namespace Kemet.BusinessLayer.Models
         public ICollection<Service> ProvidedServices { get; set; } = new HashSet<Service>();
         public ICollection<UserLanguage> UserLanguages { get; set; } = new HashSet<UserLanguage>();
 
-        public ICollection<Chat> TouristChats { get; set; } = new HashSet<Chat>();
+        public ICollection<Chat> SenderChats { get; set; } = new HashSet<Chat>();
 
-        public ICollection<Chat> UserChats { get; set; } = new HashSet<Chat>();
+        public ICollection<Chat> ReceiverChats { get; set; } = new HashSet<Chat>();
         // public virtual ICollection<Review> Reviews{ get; set; } = new HashSet<Review>();
         public ICollection<Post> Posts { get; set; } = new HashSet<Post>();
-        public ICollection<Ticket> Tickets { get; set; } = new HashSet<Ticket>();
 
         public ICollection<Booking> Bookings { get; set; } = new HashSet<Booking>();
         public ICollection<Project> Projects { get; set; } = new HashSet<Project>();

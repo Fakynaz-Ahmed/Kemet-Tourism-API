@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Kemet.DataAccessLayer.Migrations
 {
     /// <inheritdoc />
-    public partial class init : Migration
+    public partial class initialV01 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -70,25 +70,6 @@ namespace Kemet.DataAccessLayer.Migrations
                         name: "FK_AspNetUsers_AspNetUsers_ApprovedBy",
                         column: x => x.ApprovedBy,
                         principalTable: "AspNetUsers",
-                        principalColumn: "Id");
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Inquiries",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    CategoryInquiryId = table.Column<int>(type: "int", nullable: true),
-                    Name = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Inquiries", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Inquiries_Inquiries_CategoryInquiryId",
-                        column: x => x.CategoryInquiryId,
-                        principalTable: "Inquiries",
                         principalColumn: "Id");
                 });
 
@@ -217,20 +198,20 @@ namespace Kemet.DataAccessLayer.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    TouristId = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false)
+                    SenderId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    ReceiverId = table.Column<string>(type: "nvarchar(450)", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Chats", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Chats_AspNetUsers_TouristId",
-                        column: x => x.TouristId,
+                        name: "FK_Chats_AspNetUsers_ReceiverId",
+                        column: x => x.ReceiverId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id");
                     table.ForeignKey(
-                        name: "FK_Chats_AspNetUsers_UserId",
-                        column: x => x.UserId,
+                        name: "FK_Chats_AspNetUsers_SenderId",
+                        column: x => x.SenderId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id");
                 });
@@ -293,7 +274,6 @@ namespace Kemet.DataAccessLayer.Migrations
                     Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
                     Price = table.Column<decimal>(type: "decimal(10,2)", nullable: false),
                     Images = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
-                    Location = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
                     Status = table.Column<int>(type: "int", nullable: false),
                     StartDate = table.Column<DateTime>(type: "datetime2", nullable: true),
                     EndDate = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -331,35 +311,6 @@ namespace Kemet.DataAccessLayer.Migrations
                         name: "FK_UserLanguages_AspNetUsers_UserId",
                         column: x => x.UserId,
                         principalTable: "AspNetUsers",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "CustomerSupportInquiries",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    InquiryId = table.Column<int>(type: "int", nullable: false),
-                    Content = table.Column<string>(type: "nvarchar(4000)", maxLength: 4000, nullable: false),
-                    SubmissionDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    Status = table.Column<int>(type: "int", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_CustomerSupportInquiries", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_CustomerSupportInquiries_AspNetUsers_UserId",
-                        column: x => x.UserId,
-                        principalTable: "AspNetUsers",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_CustomerSupportInquiries_Inquiries_InquiryId",
-                        column: x => x.InquiryId,
-                        principalTable: "Inquiries",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -612,29 +563,14 @@ namespace Kemet.DataAccessLayer.Migrations
                 column: "TouristId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Chats_TouristId",
+                name: "IX_Chats_ReceiverId",
                 table: "Chats",
-                column: "TouristId");
+                column: "ReceiverId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Chats_UserId",
+                name: "IX_Chats_SenderId",
                 table: "Chats",
-                column: "UserId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_CustomerSupportInquiries_InquiryId",
-                table: "CustomerSupportInquiries",
-                column: "InquiryId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_CustomerSupportInquiries_UserId",
-                table: "CustomerSupportInquiries",
-                column: "UserId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Inquiries_CategoryInquiryId",
-                table: "Inquiries",
-                column: "CategoryInquiryId");
+                column: "SenderId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Messages_ChatId",
@@ -732,9 +668,6 @@ namespace Kemet.DataAccessLayer.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
-                name: "CustomerSupportInquiries");
-
-            migrationBuilder.DropTable(
                 name: "Messages");
 
             migrationBuilder.DropTable(
@@ -760,9 +693,6 @@ namespace Kemet.DataAccessLayer.Migrations
 
             migrationBuilder.DropTable(
                 name: "AspNetRoles");
-
-            migrationBuilder.DropTable(
-                name: "Inquiries");
 
             migrationBuilder.DropTable(
                 name: "Chats");

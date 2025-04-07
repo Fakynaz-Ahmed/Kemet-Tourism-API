@@ -193,44 +193,21 @@ namespace Kemet.DataAccessLayer.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("TouristId")
+                    b.Property<string>("ReceiverId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<string>("UserId")
+                    b.Property<string>("SenderId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("TouristId");
+                    b.HasIndex("ReceiverId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("SenderId");
 
                     b.ToTable("Chats");
-                });
-
-            modelBuilder.Entity("Kemet.BusinessLayer.Models.Inquiry", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int?>("CategoryInquiryId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CategoryInquiryId");
-
-                    b.ToTable("Inquiries");
                 });
 
             modelBuilder.Entity("Kemet.BusinessLayer.Models.Message", b =>
@@ -524,11 +501,6 @@ namespace Kemet.DataAccessLayer.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
-                    b.Property<string>("Location")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
-
                     b.Property<int?>("MinAge")
                         .HasColumnType("int");
 
@@ -564,41 +536,6 @@ namespace Kemet.DataAccessLayer.Migrations
                     b.HasIndex("ProviderId");
 
                     b.ToTable("Services");
-                });
-
-            modelBuilder.Entity("Kemet.BusinessLayer.Models.Ticket", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Content")
-                        .IsRequired()
-                        .HasMaxLength(4000)
-                        .HasColumnType("nvarchar(4000)");
-
-                    b.Property<int>("InquiryId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("SubmissionDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("InquiryId");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("Tickets");
                 });
 
             modelBuilder.Entity("Kemet.BusinessLayer.Models.UserLanguage", b =>
@@ -777,30 +714,21 @@ namespace Kemet.DataAccessLayer.Migrations
 
             modelBuilder.Entity("Kemet.BusinessLayer.Models.Chat", b =>
                 {
-                    b.HasOne("Kemet.BusinessLayer.Models.ApplicationUser", "Tourist")
-                        .WithMany("TouristChats")
-                        .HasForeignKey("TouristId")
+                    b.HasOne("Kemet.BusinessLayer.Models.ApplicationUser", "Receiver")
+                        .WithMany("ReceiverChats")
+                        .HasForeignKey("ReceiverId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("Kemet.BusinessLayer.Models.ApplicationUser", "User")
-                        .WithMany("UserChats")
-                        .HasForeignKey("UserId")
+                    b.HasOne("Kemet.BusinessLayer.Models.ApplicationUser", "Sender")
+                        .WithMany("SenderChats")
+                        .HasForeignKey("SenderId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.Navigation("Tourist");
+                    b.Navigation("Receiver");
 
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("Kemet.BusinessLayer.Models.Inquiry", b =>
-                {
-                    b.HasOne("Kemet.BusinessLayer.Models.Inquiry", "CategoryInquiry")
-                        .WithMany("SubInquiries")
-                        .HasForeignKey("CategoryInquiryId");
-
-                    b.Navigation("CategoryInquiry");
+                    b.Navigation("Sender");
                 });
 
             modelBuilder.Entity("Kemet.BusinessLayer.Models.Message", b =>
@@ -953,25 +881,6 @@ namespace Kemet.DataAccessLayer.Migrations
                     b.Navigation("Provider");
                 });
 
-            modelBuilder.Entity("Kemet.BusinessLayer.Models.Ticket", b =>
-                {
-                    b.HasOne("Kemet.BusinessLayer.Models.Inquiry", "Inquiry")
-                        .WithMany("CustomerSupportInquiries")
-                        .HasForeignKey("InquiryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Kemet.BusinessLayer.Models.ApplicationUser", "User")
-                        .WithMany("Tickets")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Inquiry");
-
-                    b.Navigation("User");
-                });
-
             modelBuilder.Entity("Kemet.BusinessLayer.Models.UserLanguage", b =>
                 {
                     b.HasOne("Kemet.BusinessLayer.Models.ApplicationUser", "User")
@@ -1050,11 +959,9 @@ namespace Kemet.DataAccessLayer.Migrations
 
                     b.Navigation("ProvidedServices");
 
-                    b.Navigation("Tickets");
+                    b.Navigation("ReceiverChats");
 
-                    b.Navigation("TouristChats");
-
-                    b.Navigation("UserChats");
+                    b.Navigation("SenderChats");
 
                     b.Navigation("UserLanguages");
                 });
@@ -1067,13 +974,6 @@ namespace Kemet.DataAccessLayer.Migrations
             modelBuilder.Entity("Kemet.BusinessLayer.Models.Chat", b =>
                 {
                     b.Navigation("Messages");
-                });
-
-            modelBuilder.Entity("Kemet.BusinessLayer.Models.Inquiry", b =>
-                {
-                    b.Navigation("CustomerSupportInquiries");
-
-                    b.Navigation("SubInquiries");
                 });
 
             modelBuilder.Entity("Kemet.BusinessLayer.Models.Place", b =>

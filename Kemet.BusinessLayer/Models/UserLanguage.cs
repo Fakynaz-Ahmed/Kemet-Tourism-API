@@ -11,6 +11,5 @@ namespace Kemet.BusinessLayer.Models
 
         public Language Language { get; set; }
 
-
     }
 }
