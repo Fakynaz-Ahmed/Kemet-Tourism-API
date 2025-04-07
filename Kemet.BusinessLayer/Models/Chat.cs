@@ -7,14 +7,14 @@ public class Chat
     public int Id { get; set; } 
 
 
-    [ForeignKey("Tourist")]
-    public string TouristId { get; set; }
-    public ApplicationUser Tourist { get; set; }
+    [ForeignKey("Sender")]
+    public string SenderId { get; set; }
+    public ApplicationUser Sender { get; set; }
 
 
-    [ForeignKey("User")]
-    public string UserId { get; set; }
+    [ForeignKey("Receiver")]
+    public string ReceiverId { get; set; }
 
-    public ApplicationUser User { get; set; }
+    public ApplicationUser Receiver { get; set; }
     public ICollection<Message> Messages { get; set; } = new HashSet<Message>();
 }
