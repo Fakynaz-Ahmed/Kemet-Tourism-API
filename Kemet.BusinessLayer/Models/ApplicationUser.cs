@@ -8,12 +8,12 @@ namespace Kemet.BusinessLayer.Models
     {
         public string FirstName { get; set; }
         public string LastName { get; set; }
-        public string Bio { get; set; }
+        public string? Bio { get; set; }
         public string Country { get; set; }
         public string SSN { get; set; }
         public string? ProfilePicture { get; set; }
-        public string CertificateTitle { get; set; }
-        public string CertificateImage { get; set; }
+        public string? CertificateTitle { get; set; }
+        public string? CertificateImage { get; set; }
 
         public Status? Status { get; set; }
 
@@ -24,9 +24,9 @@ namespace Kemet.BusinessLayer.Models
         public DateTime? LastSeen { get; set; }
 
         public DateTime? CreateAt { get; set; }
-        public string WorkingDays { get; set; }
-        public string Documents { get; set; }
-        public ServiceProvider ServiceProvider { get; set; }
+        public string? WorkingDays { get; set; }
+        public string? Documents { get; set; }
+        public ServiceProvider? ServiceProvider { get; set; }
 
         [ForeignKey("Approved")]
         public string? ApprovedBy { get; set; }
