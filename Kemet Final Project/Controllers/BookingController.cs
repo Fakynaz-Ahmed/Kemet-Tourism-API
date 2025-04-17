@@ -1,9 +1,7 @@
 ﻿using Kemet.BusinessLayer.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Kemet.BusinessLayer.Models;
 using Kemet_Final_Project.DTOs;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
 
@@ -13,8 +11,8 @@ namespace Kemet_Final_Project.Controllers
     [ApiController]
     public class BookingController : ControllerBase
     {
-        private readonly IUnitOfWork _unitOfWork;
-        public BookingController(IUnitOfWork unitOfWork)
+        private readonly IUnitofWork _unitOfWork;
+        public BookingController(IUnitofWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
         }
@@ -86,7 +84,7 @@ namespace Kemet_Final_Project.Controllers
                 Quantity = dto.Quantity
             };
             await _unitOfWork.BookingRepository.AddAsync(newBooking);
-            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.SaveAsync();
             return CreatedAtAction(nameof(GetBookingById), new {id = newBooking.Id}, newBooking);
         }
 

@@ -2,8 +2,7 @@
 using Kemet.BusinessLayer.Interfaces;
 using Kemet.BusinessLayer.Models;
 using Kemet.DataAccessLayer.Context;
-using System.Threading.Tasks;
-using static Kemet.BusinessLayer.Interfaces.IUnitOfWork;
+using Kemet.DataAccessLayer.Repository;
 
 namespace Kemet.BusinessLayer.Repository;
 public class UnitofWork : IUnitofWork
@@ -14,7 +13,7 @@ public class UnitofWork : IUnitofWork
     {
         _context = context;
         Users = new Repository<ApplicationUser>(_context);
-        Bookings = new Repository<Booking>(_context);
+        Bookings = new BookingRepository(_context);
         Chats = new Repository<Chat>(_context);
         Messages = new Repository<Message>(_context);
         Payments = new Repository<Payment>(_context);
@@ -57,6 +56,7 @@ public class UnitofWork : IUnitofWork
 
     public IRepository<UserLanguage> UserLanguages { get; }
 
+    public IBookingRepository BookingRepository { get; }
     public void Dispose()
     {
         _context.Dispose();

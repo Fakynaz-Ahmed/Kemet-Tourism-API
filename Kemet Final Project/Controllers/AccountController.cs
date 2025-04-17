@@ -1,5 +1,6 @@
 ﻿using Kemet.BusinessLayer.Models;
 using Kemet_Final_Project.DTOs;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
@@ -127,14 +128,15 @@ namespace Kemet_Final_Project.Controllers
                     new Claim(ClaimTypes.Email, user.Email)
                 };
 
-                string role = userDTO.ServiceProvider == Kemet.BusinessLayer.Models.ServiceProvider.Freelancer
+                string claim = userDTO.ServiceProvider == Kemet.BusinessLayer.Models.ServiceProvider.Freelancer
                     ? "Freelancer"
                     : userDTO.ServiceProvider == Kemet.BusinessLayer.Models.ServiceProvider.TravelAgency
                     ? "TravelAgency"
                     : "Unknown";
 
-                await userManager.AddToRoleAsync(user, role);
-                userClaims.Add(new Claim(ClaimTypes.Role, role));
+                await userManager.AddToRoleAsync(user, "Provider");
+                userClaims.Add(new Claim(ClaimTypes.Role, "Provider"));
+                userClaims.Add(new Claim("ServiceProvider", claim));
 
                 await userManager.AddClaimsAsync(user, userClaims);
 
