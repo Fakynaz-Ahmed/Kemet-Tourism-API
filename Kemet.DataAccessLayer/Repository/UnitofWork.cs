@@ -3,6 +3,7 @@ using Kemet.BusinessLayer.Interfaces;
 using Kemet.BusinessLayer.Models;
 using Kemet.DataAccessLayer.Context;
 using System.Threading.Tasks;
+using static Kemet.BusinessLayer.Interfaces.IUnitOfWork;
 
 namespace Kemet.BusinessLayer.Repository;
 public class UnitofWork : IUnitofWork

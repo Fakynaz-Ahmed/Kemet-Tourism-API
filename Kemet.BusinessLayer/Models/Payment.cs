@@ -17,5 +17,7 @@ namespace Kemet.BusinessLayer.Models
         public decimal TotalPrice { get; set; }
         public PaymentMethod PaymentMethod { get; set; }
         public DateTime PaymentDate { get; set; }
+
+        public Status Status { get; set; }
     }
 }

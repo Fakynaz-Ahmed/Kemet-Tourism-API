@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Kemet.DataAccessLayer.Migrations
 {
     [DbContext(typeof(KemetContext))]
-    [Migration("20250402220652_initialV01")]
-    partial class initialV01
+    [Migration("20250417083922_initial01")]
+    partial class initial01
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -37,30 +37,25 @@ namespace Kemet.DataAccessLayer.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Bio")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("CertificateImage")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("CertificateTitle")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Country")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Country")
+                        .HasColumnType("int");
 
                     b.Property<DateTime?>("CreateAt")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Documents")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Email")
@@ -117,7 +112,7 @@ namespace Kemet.DataAccessLayer.Migrations
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("ServiceProvider")
+                    b.Property<int?>("ServiceProvider")
                         .HasColumnType("int");
 
                     b.Property<int?>("Status")
@@ -131,7 +126,6 @@ namespace Kemet.DataAccessLayer.Migrations
                         .HasColumnType("nvarchar(256)");
 
                     b.Property<string>("WorkingDays")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<TimeSpan?>("WorkingEnd")
@@ -263,6 +257,9 @@ namespace Kemet.DataAccessLayer.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<int>("PaymentMethod")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
                         .HasColumnType("int");
 
                     b.Property<decimal>("TotalPrice")
@@ -482,7 +479,6 @@ namespace Kemet.DataAccessLayer.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("ApprovedById")
-                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<DateTime>("CreatedAt")
@@ -870,8 +866,7 @@ namespace Kemet.DataAccessLayer.Migrations
                     b.HasOne("Kemet.BusinessLayer.Models.ApplicationUser", "ApprovedBy")
                         .WithMany("ApprovedServices")
                         .HasForeignKey("ApprovedById")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("Kemet.BusinessLayer.Models.ApplicationUser", "Provider")
                         .WithMany("ProvidedServices")

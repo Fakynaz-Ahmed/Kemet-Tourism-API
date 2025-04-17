@@ -24,5 +24,7 @@ namespace Kemet.BusinessLayer.Models
         public decimal PricePerPerson { get; set; }
         public int Quantity { get; set; }
         public Review ? Review { get; set; }
+
+
     }
 }

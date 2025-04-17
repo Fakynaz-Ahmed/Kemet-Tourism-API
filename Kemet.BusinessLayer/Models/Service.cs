@@ -14,7 +14,7 @@ namespace Kemet.BusinessLayer.Models
 
         public ServiceType ServiceType { get; set; }
 
-        public string ApprovedById { get; set; }
+        public string? ApprovedById { get; set; }
         public ApplicationUser ApprovedBy { get; set; }
 
 

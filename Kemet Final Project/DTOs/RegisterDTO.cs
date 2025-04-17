@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Kemet.BusinessLayer.Models;
+using System.ComponentModel.DataAnnotations;
 
 namespace Kemet_Final_Project.DTOs
 {
@@ -8,7 +9,7 @@ namespace Kemet_Final_Project.DTOs
 
         public string LastName { get; set; }
 
-        public string Country { get; set; }
+        public Country Country { get; set; }
 
         public string SSN { get; set; }
 

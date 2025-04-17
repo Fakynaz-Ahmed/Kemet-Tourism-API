@@ -46,9 +46,8 @@ namespace Kemet.DataAccessLayer.Migrations
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Country")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Country")
+                        .HasColumnType("int");
 
                     b.Property<DateTime?>("CreateAt")
                         .HasColumnType("datetime2");
@@ -255,6 +254,9 @@ namespace Kemet.DataAccessLayer.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<int>("PaymentMethod")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
                         .HasColumnType("int");
 
                     b.Property<decimal>("TotalPrice")
@@ -474,7 +476,6 @@ namespace Kemet.DataAccessLayer.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("ApprovedById")
-                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<DateTime>("CreatedAt")
@@ -862,8 +863,7 @@ namespace Kemet.DataAccessLayer.Migrations
                     b.HasOne("Kemet.BusinessLayer.Models.ApplicationUser", "ApprovedBy")
                         .WithMany("ApprovedServices")
                         .HasForeignKey("ApprovedById")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("Kemet.BusinessLayer.Models.ApplicationUser", "Provider")
                         .WithMany("ProvidedServices")

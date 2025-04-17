@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Kemet.DataAccessLayer.Migrations
 {
     /// <inheritdoc />
-    public partial class initialV01 : Migration
+    public partial class initial01 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -32,21 +32,21 @@ namespace Kemet.DataAccessLayer.Migrations
                     Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     FirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     LastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Bio = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Country = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Bio = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Country = table.Column<int>(type: "int", nullable: false),
                     SSN = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     ProfilePicture = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    CertificateTitle = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    CertificateImage = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CertificateTitle = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CertificateImage = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Status = table.Column<int>(type: "int", nullable: true),
                     ExperienceYears = table.Column<int>(type: "int", nullable: true),
                     WorkingStart = table.Column<TimeSpan>(type: "time", nullable: true),
                     WorkingEnd = table.Column<TimeSpan>(type: "time", nullable: true),
                     LastSeen = table.Column<DateTime>(type: "datetime2", nullable: true),
                     CreateAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    WorkingDays = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Documents = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ServiceProvider = table.Column<int>(type: "int", nullable: false),
+                    WorkingDays = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Documents = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ServiceProvider = table.Column<int>(type: "int", nullable: true),
                     ApprovedBy = table.Column<string>(type: "nvarchar(450)", nullable: true),
                     UserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
                     NormalizedUserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
@@ -269,7 +269,7 @@ namespace Kemet.DataAccessLayer.Migrations
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     ProviderId = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     ServiceType = table.Column<int>(type: "int", nullable: false),
-                    ApprovedById = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    ApprovedById = table.Column<string>(type: "nvarchar(450)", nullable: true),
                     Title = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
                     Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
                     Price = table.Column<decimal>(type: "decimal(10,2)", nullable: false),
@@ -462,7 +462,8 @@ namespace Kemet.DataAccessLayer.Migrations
                     BookingId = table.Column<int>(type: "int", nullable: false),
                     TotalPrice = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     PaymentMethod = table.Column<int>(type: "int", nullable: false),
-                    PaymentDate = table.Column<DateTime>(type: "datetime2", nullable: false)
+                    PaymentDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    Status = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {

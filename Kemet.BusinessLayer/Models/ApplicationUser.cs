@@ -9,7 +9,7 @@ namespace Kemet.BusinessLayer.Models
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string? Bio { get; set; }
-        public string Country { get; set; }
+        public Country Country { get; set; }
         public string SSN { get; set; }
         public string? ProfilePicture { get; set; }
         public string? CertificateTitle { get; set; }

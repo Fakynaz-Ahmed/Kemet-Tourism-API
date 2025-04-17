@@ -1,13 +1,11 @@
 
 using Kemet.BusinessLayer.Interfaces;
 using Kemet.BusinessLayer.Models;
-using Kemet.BusinessLayer.Repository;
 using Kemet.DataAccessLayer.Context;
+using Kemet.DataAccessLayer.UnitOfWork;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
@@ -36,8 +34,6 @@ namespace Kemet_Final_Project
                 options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(20);
             }).AddEntityFrameworkStores<KemetContext>();
 
-            builder.Services.AddScoped<IUnitofWork, UnitofWork>();
-
             builder.Services.AddAuthentication(option =>
             {
                 //check JWT in header
@@ -56,8 +52,20 @@ namespace Kemet_Final_Project
                     ValidIssuer = issuer,
                     ValidateAudience = true,
                     ValidAudience = Audience,
+                    ValidateIssuerSigningKey = true,
+                    ValidateLifetime = true,
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.ASCII.GetBytes(key))
                 };
+            });
+
+            builder.Services.AddAuthorization(option =>
+            {
+                option.AddPolicy("Photographer", policy =>
+                {
+                    policy
+                        .RequireRole("Freelancer")
+                        .RequireClaim("ServiceType", "Photographer");
+                });
             });
 
             builder.Services.AddCors(option => option.AddPolicy("myPolicy", option =>
@@ -73,6 +81,7 @@ namespace Kemet_Final_Project
             builder.Services.AddEndpointsApiExplorer();
 
             builder.Services.AddSwaggerGen();
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
