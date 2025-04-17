@@ -1,8 +1,8 @@
 
 using Kemet.BusinessLayer.Interfaces;
 using Kemet.BusinessLayer.Models;
+using Kemet.BusinessLayer.Repository;
 using Kemet.DataAccessLayer.Context;
-using Kemet.DataAccessLayer.UnitOfWork;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -81,7 +81,7 @@ namespace Kemet_Final_Project
             builder.Services.AddEndpointsApiExplorer();
 
             builder.Services.AddSwaggerGen();
-            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+            builder.Services.AddScoped<IUnitofWork, UnitofWork>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
