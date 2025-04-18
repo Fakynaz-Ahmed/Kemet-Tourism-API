@@ -16,8 +16,6 @@ namespace Kemet.DataAccessLayer.Context
         public DbSet<PlaceTrip> PlaceTrips { get; set; }
         public DbSet<Post> Posts { get; set; }
         public DbSet<Project> Projects { get; set; }
-        public DbSet<Reaction> Reactions { get; set; }
-        public DbSet<Reply> Replies { get; set; }
         public DbSet<Review> Reviews { get; set; }
         public DbSet<Service> Services { get; set; }
         public DbSet<UserLanguage> UserLanguages { get; set; }
@@ -27,10 +25,8 @@ namespace Kemet.DataAccessLayer.Context
         {
             builder.Entity<UserLanguage>()
                 .HasKey(ul => new { ul.UserId, ul.Language });
-            builder.Entity<Reply>().HasOne(r => r.User).WithMany().HasForeignKey(r => r.UserId).OnDelete(DeleteBehavior.NoAction);
             builder.ApplyConfiguration<PlaceTrip>(new PlaceTripConfiguration());
             builder.ApplyConfiguration<Service>(new ServiceConfiguration());
-            builder.ApplyConfiguration<Post>(new PostConfiguration());
             builder.ApplyConfiguration<Chat>(new ChatConfiguration());
             builder.ApplyConfiguration<ApplicationUser>(new ApplicationUserConfiguration());
 

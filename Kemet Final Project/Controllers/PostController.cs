@@ -61,7 +61,6 @@ namespace Kemet_Final_Project.Controllers
             {
                 return BadRequest();
             }
-            post.NumberSeen++;
             await unitOfWork.SaveAsync();
             return Ok();
         }
