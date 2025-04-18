@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Kemet.DataAccessLayer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1cf83126600d54a0f00be53ac2cf2ac5baa433af")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+38dffbe00e4cb6a9b4822894c767d37c500c9584")]
 [assembly: System.Reflection.AssemblyProductAttribute("Kemet.DataAccessLayer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Kemet.DataAccessLayer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
