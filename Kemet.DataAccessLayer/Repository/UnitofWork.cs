@@ -30,8 +30,6 @@ public class UnitofWork : IUnitofWork
 
     public IRepository<ApplicationUser> Users { get; }
 
-    public IRepository<Booking> Bookings { get; }
-
     public IRepository<Chat> Chats { get; }
 
     public IRepository<Message> Messages { get; }
@@ -56,7 +54,7 @@ public class UnitofWork : IUnitofWork
 
     public IRepository<UserLanguage> UserLanguages { get; }
 
-    public IBookingRepository BookingRepository { get; }
+    public IBookingRepository Bookings { get; }
     public void Dispose()
     {
         _context.Dispose();
