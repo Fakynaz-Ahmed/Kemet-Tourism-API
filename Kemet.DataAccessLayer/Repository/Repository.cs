@@ -112,11 +112,11 @@ public class Repository<T> : IRepository<T> where T : class
     {
         IQueryable<T> query = _context.Set<T>().Where(criteria);
 
-        if (take.HasValue)
-            query = query.Take(take.Value);
-
         if (skip.HasValue)
             query = query.Skip(skip.Value);
+
+        if (take.HasValue)
+            query = query.Take(take.Value);
 
         if (orderBy != null)
         {

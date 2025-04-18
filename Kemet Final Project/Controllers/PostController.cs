@@ -67,19 +67,18 @@ namespace Kemet_Final_Project.Controllers
         }
 
         [HttpGet]
-        [AllowAnonymous]
         public async Task<ActionResult> GetAllPosts()
         {
             //var posts = await unitOfWork.Posts.FindAllAsync();
 
             //await unitOfWork.SaveAsync();
-            return Ok(GetTimeAgo(DateTime.Now.AddDays(7).AddHours(1).AddMinutes(2)));
+            return Ok(GetTimeAgo(DateTime.Now.AddDays(2).AddHours(1).AddMinutes(2)));
         }
 
         private string GetTimeAgo(DateTime postDate)
         {
             var timeSpan = postDate - DateTime.Now;
-
+            Console.WriteLine(timeSpan);
             if (timeSpan.TotalMinutes < 1)
                 return "Now";
 

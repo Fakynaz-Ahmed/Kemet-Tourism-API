@@ -6,7 +6,7 @@ namespace Kemet.BusinessLayer.Interfaces;
 public interface IUnitofWork : IDisposable
 {
     IRepository<ApplicationUser> Users { get; }
-    IBookingRepository BookingRepository { get; }
+    IBookingRepository Bookings { get; }
     IRepository<Chat> Chats { get; }
     IRepository<Message> Messages { get; }
     IRepository<Payment> Payments { get; }
