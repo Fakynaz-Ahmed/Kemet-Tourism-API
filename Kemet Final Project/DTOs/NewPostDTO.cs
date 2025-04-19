@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Kemet_Final_Project.DTOs
 {
-    public class PostDTO
+    public class NewPostDTO
     {
         [StringLength(2000)]
         public string Content { get; set; }

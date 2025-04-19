@@ -19,6 +19,6 @@ namespace Kemet.BusinessLayer.Models
         public string Content { get; set; }
 
         public DateTime PostDate { get; set; } = DateTime.Now;
-
+        public ICollection<Reply> Replies { get; set; } = new HashSet<Reply>();
     }
 }

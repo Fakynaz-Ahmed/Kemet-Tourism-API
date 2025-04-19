@@ -1,13 +1,10 @@
 ﻿namespace Kemet.BusinessLayer.DTOs
 {
-    public class PaginatedPosts
+    public class PostDTO
     {
         public string PostTitle { get; set; }
         public string Author { get; set; }
-        public DateTime CreatedAt { get; set; }
-
-        public int NumberOfSeen { get; set; }
+        public string TimeAgo { get; set; }
         public int NumberOfComments{ get; set; }
-        public int NumberOfLikes{ get; set; }
     }
 }

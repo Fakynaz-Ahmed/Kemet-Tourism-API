@@ -375,6 +375,37 @@ namespace Kemet.DataAccessLayer.Migrations
                     b.ToTable("Projects");
                 });
 
+            modelBuilder.Entity("Kemet.BusinessLayer.Models.Reply", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("PostId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ReplyComment")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("ReplyDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PostId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Replies");
+                });
+
             modelBuilder.Entity("Kemet.BusinessLayer.Models.Review", b =>
                 {
                     b.Property<int>("Id")
@@ -751,6 +782,25 @@ namespace Kemet.DataAccessLayer.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Kemet.BusinessLayer.Models.Reply", b =>
+                {
+                    b.HasOne("Kemet.BusinessLayer.Models.Post", "Post")
+                        .WithMany("Replies")
+                        .HasForeignKey("PostId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Kemet.BusinessLayer.Models.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Post");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Kemet.BusinessLayer.Models.Review", b =>
                 {
                     b.HasOne("Kemet.BusinessLayer.Models.Booking", "Booking")
@@ -884,6 +934,11 @@ namespace Kemet.DataAccessLayer.Migrations
             modelBuilder.Entity("Kemet.BusinessLayer.Models.Place", b =>
                 {
                     b.Navigation("PlaceTrips");
+                });
+
+            modelBuilder.Entity("Kemet.BusinessLayer.Models.Post", b =>
+                {
+                    b.Navigation("Replies");
                 });
 
             modelBuilder.Entity("Kemet.BusinessLayer.Models.Service", b =>

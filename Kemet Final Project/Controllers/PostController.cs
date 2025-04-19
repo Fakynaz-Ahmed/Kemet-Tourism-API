@@ -1,10 +1,10 @@
-﻿using Kemet.BusinessLayer.Interfaces;
+﻿using Kemet.BusinessLayer.DTOs;
+using Kemet.BusinessLayer.Interfaces;
 using Kemet.BusinessLayer.Models;
 using Kemet_Final_Project.DTOs;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
-using System.Threading.Tasks;
 
 namespace Kemet_Final_Project.Controllers
 {
@@ -22,11 +22,11 @@ namespace Kemet_Final_Project.Controllers
         }
 
         [HttpPost("NewPost")]
-        public async Task<ActionResult<GeneralResponse<PostDTO>>> NewPost(PostDTO postDTO)
+        public async Task<ActionResult<GeneralResponse<NewPostDTO>>> NewPost(NewPostDTO postDTO)
         {
             if (!ModelState.IsValid)
             {
-                return BadRequest(new GeneralResponse<PostDTO>
+                return BadRequest(new GeneralResponse<NewPostDTO>
                 {
                     Success = false,
                     Message = "Error while Creating Post",
@@ -39,12 +39,12 @@ namespace Kemet_Final_Project.Controllers
             Post post = new Post
             {
                 UserId = User.FindFirst(u => u.Type == ClaimTypes.NameIdentifier).Value,
-                Title=postDTO.Title,
+                Title = postDTO.Title,
                 Content = postDTO.Content
             };
             await unitOfWork.Posts.AddAsync(post);
             await unitOfWork.SaveAsync();
-            return Ok(new GeneralResponse<PostDTO>
+            return Ok(new GeneralResponse<NewPostDTO>
             {
                 Success = true,
                 Message = "Post Created Successfully",
@@ -56,48 +56,43 @@ namespace Kemet_Final_Project.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult> GetPostDetails(int id)
         {
-            Post? post = await unitOfWork.Posts.GetByIdAsync(id);
-            if(post is null)
+            Post? post = await unitOfWork.Posts.FindAsync(p => p.Id == id, new string[] { "Replies" });
+            if (post is null)
             {
                 return BadRequest();
             }
-            await unitOfWork.SaveAsync();
+            
             return Ok();
         }
 
         [HttpGet]
-        public async Task<ActionResult> GetAllPosts()
+        [AllowAnonymous]
+        public async Task<ActionResult<AllPostsDTO>> GetAllPosts(int page = 1, int filter = 1)
         {
-            //var posts = await unitOfWork.Posts.FindAllAsync();
+            int totalPosts = unitOfWork.Posts.Count();
+            int PageCount = 10;
+            int totalPages = (int)Math.Ceiling((double)totalPosts / PageCount);
 
-            //await unitOfWork.SaveAsync();
-            return Ok(GetTimeAgo(DateTime.Now.AddDays(2).AddHours(1).AddMinutes(2)));
+            if (totalPages == 0)
+            {
+                page = 1;
+                totalPages = 1;
+            }
+            else
+            {
+                if (page < 1) page = 1;
+                if (page > totalPages) page = totalPages;
+            }
+
+            var posts = await unitOfWork.Posts.GetPosts(PageCount * (page - 1), PageCount, filter);
+
+            return Ok(new AllPostsDTO
+            {
+                Posts = posts,
+                CurrentPage = page,
+                TotalPages = totalPages,
+                TotalPosts = totalPosts
+            });
         }
-
-        private string GetTimeAgo(DateTime postDate)
-        {
-            var timeSpan = postDate - DateTime.Now;
-            Console.WriteLine(timeSpan);
-            if (timeSpan.TotalMinutes < 1)
-                return "Now";
-
-            if (timeSpan.TotalMinutes < 60)
-                return $"from {Math.Floor(timeSpan.TotalMinutes)} minute";
-
-            if (timeSpan.TotalHours < 24)
-                return $"from {Math.Floor(timeSpan.TotalHours)} hour";
-
-            if (timeSpan.TotalDays < 7)
-                return $"from {Math.Floor(timeSpan.TotalDays)} day";
-
-            if (timeSpan.TotalDays < 30)
-                return $"from {Math.Floor(timeSpan.TotalDays / 7)} week";
-
-            if (timeSpan.TotalDays < 365)
-                return $"from {Math.Floor(timeSpan.TotalDays / 30)} month";
-
-            return $"from {Math.Floor(timeSpan.TotalDays / 365)} year";
-        }
-
     }
 }
