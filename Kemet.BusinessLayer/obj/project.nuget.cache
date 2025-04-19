@@ -1,34 +1,27 @@
 {
   "version": 2,
-  "dgSpecHash": "Z10e/Iz2g0Y=",
+  "dgSpecHash": "xBC9JggUqOI=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj",
+  "projectFilePath": "P:\\.NET course_CLS\\FinalProject\\Kemet\\Kemet-Final-Project\\Kemet.BusinessLayer\\Kemet.BusinessLayer.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\Youssef\\.nuget\\packages\\microsoft.aspnetcore.cryptography.internal\\9.0.2\\microsoft.aspnetcore.cryptography.internal.9.0.2.nupkg.sha512",
-    "C:\\Users\\Youssef\\.nuget\\packages\\microsoft.aspnetcore.cryptography.keyderivation\\9.0.2\\microsoft.aspnetcore.cryptography.keyderivation.9.0.2.nupkg.sha512",
-    "C:\\Users\\Youssef\\.nuget\\packages\\microsoft.aspnetcore.identity.entityframeworkcore\\9.0.2\\microsoft.aspnetcore.identity.entityframeworkcore.9.0.2.nupkg.sha512",
-    "C:\\Users\\Youssef\\.nuget\\packages\\microsoft.entityframeworkcore\\9.0.2\\microsoft.entityframeworkcore.9.0.2.nupkg.sha512",
-    "C:\\Users\\Youssef\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\9.0.2\\microsoft.entityframeworkcore.abstractions.9.0.2.nupkg.sha512",
-    "C:\\Users\\Youssef\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\9.0.2\\microsoft.entityframeworkcore.analyzers.9.0.2.nupkg.sha512",
-    "C:\\Users\\Youssef\\.nuget\\packages\\microsoft.entityframeworkcore.relational\\9.0.2\\microsoft.entityframeworkcore.relational.9.0.2.nupkg.sha512",
-    "C:\\Users\\Youssef\\.nuget\\packages\\microsoft.extensions.caching.abstractions\\9.0.2\\microsoft.extensions.caching.abstractions.9.0.2.nupkg.sha512",
-    "C:\\Users\\Youssef\\.nuget\\packages\\microsoft.extensions.caching.memory\\9.0.2\\microsoft.extensions.caching.memory.9.0.2.nupkg.sha512",
-    "C:\\Users\\Youssef\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\9.0.2\\microsoft.extensions.configuration.abstractions.9.0.2.nupkg.sha512",
-    "C:\\Users\\Youssef\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\9.0.2\\microsoft.extensions.dependencyinjection.9.0.2.nupkg.sha512",
-    "C:\\Users\\Youssef\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\9.0.2\\microsoft.extensions.dependencyinjection.abstractions.9.0.2.nupkg.sha512",
-    "C:\\Users\\Youssef\\.nuget\\packages\\microsoft.extensions.identity.core\\9.0.2\\microsoft.extensions.identity.core.9.0.2.nupkg.sha512",
-    "C:\\Users\\Youssef\\.nuget\\packages\\microsoft.extensions.identity.stores\\9.0.2\\microsoft.extensions.identity.stores.9.0.2.nupkg.sha512",
-    "C:\\Users\\Youssef\\.nuget\\packages\\microsoft.extensions.logging\\9.0.2\\microsoft.extensions.logging.9.0.2.nupkg.sha512",
-    "C:\\Users\\Youssef\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\9.0.2\\microsoft.extensions.logging.abstractions.9.0.2.nupkg.sha512",
-    "C:\\Users\\Youssef\\.nuget\\packages\\microsoft.extensions.options\\9.0.2\\microsoft.extensions.options.9.0.2.nupkg.sha512",
-    "C:\\Users\\Youssef\\.nuget\\packages\\microsoft.extensions.primitives\\9.0.2\\microsoft.extensions.primitives.9.0.2.nupkg.sha512"
+    "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\microsoft.aspnetcore.cryptography.internal\\9.0.2\\microsoft.aspnetcore.cryptography.internal.9.0.2.nupkg.sha512",
+    "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\microsoft.aspnetcore.cryptography.keyderivation\\9.0.2\\microsoft.aspnetcore.cryptography.keyderivation.9.0.2.nupkg.sha512",
+    "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\microsoft.aspnetcore.identity.entityframeworkcore\\9.0.2\\microsoft.aspnetcore.identity.entityframeworkcore.9.0.2.nupkg.sha512",
+    "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\microsoft.entityframeworkcore\\9.0.2\\microsoft.entityframeworkcore.9.0.2.nupkg.sha512",
+    "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\9.0.2\\microsoft.entityframeworkcore.abstractions.9.0.2.nupkg.sha512",
+    "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\9.0.2\\microsoft.entityframeworkcore.analyzers.9.0.2.nupkg.sha512",
+    "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\microsoft.entityframeworkcore.relational\\9.0.2\\microsoft.entityframeworkcore.relational.9.0.2.nupkg.sha512",
+    "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\microsoft.extensions.caching.abstractions\\9.0.2\\microsoft.extensions.caching.abstractions.9.0.2.nupkg.sha512",
+    "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\microsoft.extensions.caching.memory\\9.0.2\\microsoft.extensions.caching.memory.9.0.2.nupkg.sha512",
+    "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\9.0.2\\microsoft.extensions.configuration.abstractions.9.0.2.nupkg.sha512",
+    "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\9.0.2\\microsoft.extensions.dependencyinjection.9.0.2.nupkg.sha512",
+    "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\9.0.2\\microsoft.extensions.dependencyinjection.abstractions.9.0.2.nupkg.sha512",
+    "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\microsoft.extensions.identity.core\\9.0.2\\microsoft.extensions.identity.core.9.0.2.nupkg.sha512",
+    "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\microsoft.extensions.identity.stores\\9.0.2\\microsoft.extensions.identity.stores.9.0.2.nupkg.sha512",
+    "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\microsoft.extensions.logging\\9.0.2\\microsoft.extensions.logging.9.0.2.nupkg.sha512",
+    "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\9.0.2\\microsoft.extensions.logging.abstractions.9.0.2.nupkg.sha512",
+    "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\microsoft.extensions.options\\9.0.2\\microsoft.extensions.options.9.0.2.nupkg.sha512",
+    "C:\\Users\\AHMED MAHMOUD\\.nuget\\packages\\microsoft.extensions.primitives\\9.0.2\\microsoft.extensions.primitives.9.0.2.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "Undefined",
-      "level": "Warning",
-      "warningLevel": 1,
-      "message": "Problem reading the cache file C:\\Users\\Youssef\\Desktop\\c# Programs\\ASP.Net\\API\\Kemet Final Project\\Kemet.BusinessLayer\\obj\\project.nuget.cache : Unexpected character encountered while parsing value: <. Path '', line 0, position 0."
-    }
-  ]
+  "logs": []
 }
