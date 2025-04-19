@@ -16,7 +16,8 @@ public interface IUnitofWork : IDisposable
     IRepository<Reply> Replies { get; }
     IRepository<Project> Projects { get; }
     IRepository<Review> Reviews { get; }
-    IRepository<Service> Services { get; }
+    public IServiceRepository Services { get; }
+
     IRepository<UserLanguage> UserLanguages { get; }
     Task<int> SaveAsync();
 }

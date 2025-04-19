@@ -3,7 +3,11 @@ namespace Kemet.BusinessLayer.Models
 {
     public enum Status
     {
-        pending=1,
-        completed
+
+        Pending = 1,
+        Accepted = 2,
+        Rejected = 3,
+        Completed = 4
+
     }
 }

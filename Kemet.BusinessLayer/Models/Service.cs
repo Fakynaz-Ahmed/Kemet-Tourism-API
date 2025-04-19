@@ -14,10 +14,6 @@ namespace Kemet.BusinessLayer.Models
 
         public ServiceType ServiceType { get; set; }
 
-        public string? ApprovedById { get; set; }
-        public ApplicationUser ApprovedBy { get; set; }
-
-
         [MaxLength(255)]
         public string Title { get; set; }
 
@@ -32,7 +28,7 @@ namespace Kemet.BusinessLayer.Models
         
         [MaxLength(1000)]
         public string Images { get; set; }  // يمكنك تغييرها إلى List<string> لو تستخدم JSON
-        public Status Status { get; set; }
+        public Status Status { get; set; } = Status.Pending;
 
         public DateTime? StartDate { get; set; }
 
@@ -46,7 +42,8 @@ namespace Kemet.BusinessLayer.Models
         public int? MinAge { get; set; }
 
         public int? Amount { get; set; }
-
+        
+        public string? RejectReason { get; set; }
         public ICollection<Booking> Bookings { get; set; } = new HashSet<Booking>();
         public ICollection<PlaceTrip> PlaceTrips { get; set; } = new HashSet<PlaceTrip>();
 

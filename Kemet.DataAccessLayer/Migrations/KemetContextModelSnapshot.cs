@@ -451,9 +451,6 @@ namespace Kemet.DataAccessLayer.Migrations
                     b.Property<int?>("Amount")
                         .HasColumnType("int");
 
-                    b.Property<string>("ApprovedById")
-                        .HasColumnType("nvarchar(450)");
-
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -487,6 +484,9 @@ namespace Kemet.DataAccessLayer.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("RejectReason")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("ServiceType")
                         .HasColumnType("int");
 
@@ -502,8 +502,6 @@ namespace Kemet.DataAccessLayer.Migrations
                         .HasColumnType("nvarchar(255)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("ApprovedById");
 
                     b.HasIndex("ProviderId");
 
@@ -820,18 +818,11 @@ namespace Kemet.DataAccessLayer.Migrations
 
             modelBuilder.Entity("Kemet.BusinessLayer.Models.Service", b =>
                 {
-                    b.HasOne("Kemet.BusinessLayer.Models.ApplicationUser", "ApprovedBy")
-                        .WithMany("ApprovedServices")
-                        .HasForeignKey("ApprovedById")
-                        .OnDelete(DeleteBehavior.NoAction);
-
                     b.HasOne("Kemet.BusinessLayer.Models.ApplicationUser", "Provider")
                         .WithMany("ProvidedServices")
                         .HasForeignKey("ProviderId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
-
-                    b.Navigation("ApprovedBy");
 
                     b.Navigation("Provider");
                 });
@@ -900,8 +891,6 @@ namespace Kemet.DataAccessLayer.Migrations
 
             modelBuilder.Entity("Kemet.BusinessLayer.Models.ApplicationUser", b =>
                 {
-                    b.Navigation("ApprovedServices");
-
                     b.Navigation("ApprovedUsers");
 
                     b.Navigation("Bookings");

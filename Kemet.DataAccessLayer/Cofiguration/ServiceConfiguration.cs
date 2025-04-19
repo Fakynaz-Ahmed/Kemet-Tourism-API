@@ -9,11 +9,6 @@ namespace Kemet.DataAccessLayer.Cofiguration
     {
         public void Configure(EntityTypeBuilder<Service> builder)
         {
-            builder
-                .HasOne(s => s.ApprovedBy)
-                .WithMany(s => s.ApprovedServices)
-                .HasForeignKey(w => w.ApprovedById)
-                .OnDelete(DeleteBehavior.NoAction);
             
             builder
                 .HasOne(s => s.Provider)
