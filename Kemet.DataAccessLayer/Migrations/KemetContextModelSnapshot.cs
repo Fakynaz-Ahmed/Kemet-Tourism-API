@@ -326,9 +326,6 @@ namespace Kemet.DataAccessLayer.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(2000)");
 
-                    b.Property<int>("NumberSeen")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("PostDate")
                         .HasColumnType("datetime2");
 
@@ -376,32 +373,6 @@ namespace Kemet.DataAccessLayer.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Projects");
-                });
-
-            modelBuilder.Entity("Kemet.BusinessLayer.Models.Reaction", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int?>("PostId")
-                        .HasColumnType("int");
-
-                    b.Property<bool?>("Type")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("UserId")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("PostId");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("Reactions");
                 });
 
             modelBuilder.Entity("Kemet.BusinessLayer.Models.Reply", b =>
@@ -480,9 +451,6 @@ namespace Kemet.DataAccessLayer.Migrations
                     b.Property<int?>("Amount")
                         .HasColumnType("int");
 
-                    b.Property<string>("ApprovedById")
-                        .HasColumnType("nvarchar(450)");
-
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -516,6 +484,9 @@ namespace Kemet.DataAccessLayer.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("RejectReason")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("ServiceType")
                         .HasColumnType("int");
 
@@ -531,8 +502,6 @@ namespace Kemet.DataAccessLayer.Migrations
                         .HasColumnType("nvarchar(255)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("ApprovedById");
 
                     b.HasIndex("ProviderId");
 
@@ -811,22 +780,6 @@ namespace Kemet.DataAccessLayer.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Kemet.BusinessLayer.Models.Reaction", b =>
-                {
-                    b.HasOne("Kemet.BusinessLayer.Models.Post", "Post")
-                        .WithMany("Reactions")
-                        .HasForeignKey("PostId")
-                        .OnDelete(DeleteBehavior.Cascade);
-
-                    b.HasOne("Kemet.BusinessLayer.Models.ApplicationUser", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId");
-
-                    b.Navigation("Post");
-
-                    b.Navigation("User");
-                });
-
             modelBuilder.Entity("Kemet.BusinessLayer.Models.Reply", b =>
                 {
                     b.HasOne("Kemet.BusinessLayer.Models.Post", "Post")
@@ -865,18 +818,11 @@ namespace Kemet.DataAccessLayer.Migrations
 
             modelBuilder.Entity("Kemet.BusinessLayer.Models.Service", b =>
                 {
-                    b.HasOne("Kemet.BusinessLayer.Models.ApplicationUser", "ApprovedBy")
-                        .WithMany("ApprovedServices")
-                        .HasForeignKey("ApprovedById")
-                        .OnDelete(DeleteBehavior.NoAction);
-
                     b.HasOne("Kemet.BusinessLayer.Models.ApplicationUser", "Provider")
                         .WithMany("ProvidedServices")
                         .HasForeignKey("ProviderId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
-
-                    b.Navigation("ApprovedBy");
 
                     b.Navigation("Provider");
                 });
@@ -945,8 +891,6 @@ namespace Kemet.DataAccessLayer.Migrations
 
             modelBuilder.Entity("Kemet.BusinessLayer.Models.ApplicationUser", b =>
                 {
-                    b.Navigation("ApprovedServices");
-
                     b.Navigation("ApprovedUsers");
 
                     b.Navigation("Bookings");
@@ -983,8 +927,6 @@ namespace Kemet.DataAccessLayer.Migrations
 
             modelBuilder.Entity("Kemet.BusinessLayer.Models.Post", b =>
                 {
-                    b.Navigation("Reactions");
-
                     b.Navigation("Replies");
                 });
 

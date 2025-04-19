@@ -21,7 +21,6 @@ namespace Kemet_Final_Project.Controllers
         }
         #endregion
 
-
         #region GetAllService
         //{api/ServiceController}
         [HttpGet]
@@ -42,9 +41,9 @@ namespace Kemet_Final_Project.Controllers
             {
                 services = _unitofWork.Services.GetAllServices().Where(s => s.ProviderId == userId);
             }
-            else if (userRole == "Admin")
+            else //if (userRole == "Admin")
             {
-                services = _unitofWork.Services.GetAllServices().Where(s => s.ApprovedById == userId);
+                services = _unitofWork.Services.GetAllServices();
 
             }
 
@@ -93,8 +92,6 @@ namespace Kemet_Final_Project.Controllers
         } 
         #endregion
 
-
-
         #region Add new service to database 
         [HttpPost]
         public async Task<IActionResult> AddNewServiceAsync(NewServiceDTO newServiceDTO)
@@ -120,36 +117,32 @@ namespace Kemet_Final_Project.Controllers
         }
         #endregion
 
+        #region Approved Service
         [HttpPut("{id}")]
-        //[Authorize(Roles ="Admin")]
-        public async Task<IActionResult> ApprovedService(int id ,[FromBody] UpdateApprovedService updateApprovedService)
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> ApprovedService(int id, ServiceStatus serviceStatus)
         {
-            //var userRole = User.FindFirst(ClaimTypes.Role)?.Value;
-            //var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (!ModelState.IsValid)
+            {
+                var errors = ModelState.Values
+                   .SelectMany(v => v.Errors)
+                   .Select(e => e.ErrorMessage);
+
+                return BadRequest(errors);
+            }
             var serviceById = _unitofWork.Services.GetServiceById(id);
             if (serviceById is null) return BadRequest();
-            Service service = new Service()
-            {
-                Name = serviceById.Name,
-                Title = serviceById.Title,
-                Description = serviceById.Description,
-                Price = serviceById.Price,
-                Discount = serviceById.Discount,
-                MinAge = serviceById.MinAge,
-                Amount = serviceById.Amount,
-                StartDate = serviceById.StartDate,
-                EndDate = serviceById.EndDate,
-                ProviderId = serviceById.ProviderId,
-                Images = serviceById.Images,
-                ApprovedById = serviceById.ApprovedById,
-            };
-            _unitofWork.Services.UpdateService(service);
-            int result=await _unitofWork.SaveAsync();
+            serviceById.Status = (Status)serviceStatus.StatusType;
+            serviceById.RejectReason = serviceStatus.RejectReason;
+            await _unitofWork.SaveAsync();
+            //int result = await _unitofWork.SaveAsync();
+            //return Ok(result > 0 ? "Now the service is Approved successfully" : "Sorry Not Saved");
+            return NoContent();
+        } 
+        #endregion
 
-            return Ok(result > 0 ? "Now the service is Approved successfully":"Sorry Not Saved");
-        }
-       
-
+            
+        #region Search
         //public IActionResult ServiceSearch(string? ServiceSearchByName)
         //{
         //    IEnumerable<Service> services;
@@ -174,10 +167,8 @@ namespace Kemet_Final_Project.Controllers
         //    });
         //    return Ok(servicesDTO);
 
-        //}
-
-
-
+        //} 
+        #endregion
 
     }
 }

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Kemet.BusinessLayer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c9e70c9c6c9f1cce98c7e8a1a8856d76ad1efdb7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f9958933145eb8ded9c895c659f0fa1a23a3621d")]
 [assembly: System.Reflection.AssemblyProductAttribute("Kemet.BusinessLayer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Kemet.BusinessLayer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

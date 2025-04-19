@@ -19,19 +19,15 @@ public class UnitofWork : IUnitofWork
         Payments = new Repository<Payment>(_context);
         Places = new Repository<Place>(_context);
         PlaceTrips = new Repository<PlaceTrip>(_context);
-        Posts = new Repository<Post>(_context);
-        Projects = new Repository<Project>(_context);
-        Reactions = new Repository<Reaction>(_context);
+        Posts = new PostRepository(_context);
         Replies = new Repository<Reply>(_context);
+        Projects = new Repository<Project>(_context);
         Reviews = new Repository<Review>(_context);
-        //Services = new Repository<Service>(_context);
         Services = new ServiceRepository(_context);
         UserLanguages = new Repository<UserLanguage>(_context);
     }
 
     public IRepository<ApplicationUser> Users { get; }
-
-    public IRepository<Booking> Bookings { get; }
 
     public IRepository<Chat> Chats { get; }
 
@@ -43,25 +39,17 @@ public class UnitofWork : IUnitofWork
 
     public IRepository<PlaceTrip> PlaceTrips { get; }
 
-    public IRepository<Post> Posts { get; }
+    public IPostRepository Posts { get; }
+    public IRepository<Reply> Replies { get; }
 
     public IRepository<Project> Projects { get; }
 
-    public IRepository<Reaction> Reactions { get; }
-
-    public IRepository<Reply> Replies { get; }
-
     public IRepository<Review> Reviews { get; }
-
-    //public IRepository<Service> Services { get; }
     public IServiceRepository Services {  get; }
 
     public IRepository<UserLanguage> UserLanguages { get; }
 
-    public IBookingRepository BookingRepository { get; }
-
-
-
+    public IBookingRepository Bookings { get; }
     public void Dispose()
     {
         _context.Dispose();

@@ -14,23 +14,21 @@ namespace Kemet.DataAccessLayer.Repository
 {
     public class ServiceRepository : Repository<Service>, IServiceRepository
     {
-        private readonly KemetContext _dbcontext;
 
         public ServiceRepository(KemetContext dbcontext) : base(dbcontext)
         {
-            _dbcontext = dbcontext;
         }
 
         public IEnumerable<Service> GetAllServices()
         {
-            var services = _dbcontext.Set<Service>().ToList();
+            var services = _context.Set<Service>().ToList();
             return services;
         }
 
         public Service? GetServiceById(int id)
         {
             //var service = _dbcontext.Set<Service>().Find(id);
-            var service = _dbcontext.Services
+            var service = _context.Services
                          .Include(s => s.Provider)
                          .Include(s => s.PlaceTrips)
                          .Include(s => s.Bookings)
@@ -42,12 +40,12 @@ namespace Kemet.DataAccessLayer.Repository
 
         public void AddNewService(Service newService)
         {
-            _dbcontext.Set<Service>().Add(newService);
+            _context.Set<Service>().Add(newService);
         }
 
         public void UpdateService(Service service)
         {
-            _dbcontext.Update(service);
+            _context.Update(service);
         }
     }
 

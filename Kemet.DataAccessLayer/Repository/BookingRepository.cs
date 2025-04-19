@@ -51,7 +51,7 @@ namespace Kemet.DataAccessLayer.Repository
 
         public async Task<IEnumerable<Booking>> GetBookingsForUserAsync(string? userId)
         {
-            return await _context.Bookings.Include(b=>b.Service).Include(b=>b.Tourist).Where(b=>b.TouristId == userId).ToListAsync();
+            return await _context.Bookings.Include(b=>b.Service).Include(b=>b.Tourist).Where(b=>b.TouristId == userId)?.ToListAsync();
         }
     }
 }

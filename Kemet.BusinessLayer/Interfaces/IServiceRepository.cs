@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Kemet.BusinessLayer.Interfaces
 {
-    public interface IServiceRepository  
+    public interface IServiceRepository : IRepository<Service>
     {
 
         public IEnumerable<Service> GetAllServices();

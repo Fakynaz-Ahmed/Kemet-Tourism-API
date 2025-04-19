@@ -23,7 +23,7 @@ namespace Kemet.BusinessLayer.Models
 
         public DateTime? LastSeen { get; set; }
 
-        public DateTime? CreateAt { get; set; }
+        public DateTime? CreateAt { get; set; } = DateTime.Now;
         public string? WorkingDays { get; set; }
         public string? Documents { get; set; }
         public ServiceProvider? ServiceProvider { get; set; }
@@ -33,7 +33,7 @@ namespace Kemet.BusinessLayer.Models
         public ApplicationUser Approved { get; set; }
         public ICollection<ApplicationUser> ApprovedUsers { get; set; } = new List<ApplicationUser>();
 
-        public ICollection<Service> ApprovedServices { get; set; } = new HashSet<Service>();
+        //public ICollection<Service> ApprovedServices { get; set; } = new HashSet<Service>();
         public ICollection<Service> ProvidedServices { get; set; } = new HashSet<Service>();
         public ICollection<UserLanguage> UserLanguages { get; set; } = new HashSet<UserLanguage>();
 

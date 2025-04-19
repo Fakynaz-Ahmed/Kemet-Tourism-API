@@ -1,9 +1,10 @@
-﻿using Kemet.BusinessLayer.Models;
+﻿using Kemet.BusinessLayer.DTOs;
+using Kemet.BusinessLayer.Models;
 
 namespace Kemet.BusinessLayer.Interfaces
 {
-    interface IPostRepository : IRepository<Post>
+    public interface IPostRepository : IRepository<Post>
     {
-
+        Task<IEnumerable<PostDTO>> GetPosts(int skip, int take, int filterType);
     }
 }
