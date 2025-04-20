@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using static Microsoft.Extensions.Logging.EventSource.LoggingEventSource;
 
 namespace Kemet_Final_Project.Controllers
 {
@@ -26,7 +27,7 @@ namespace Kemet_Final_Project.Controllers
         [HttpGet]
         //[Authorize]
         //controller -> unitofwork -> repository-> dbcontext 
-        public IActionResult GetAllService()
+        public async Task<IActionResult> GetAllService()
         {
             IEnumerable<Service> services = new List<Service>();
             var userRole = User.FindFirst(ClaimTypes.Role)?.Value;
@@ -49,6 +50,7 @@ namespace Kemet_Final_Project.Controllers
 
             var servicesDTO = services.Select(s => new ServiceDTO()
             {
+                Name= s.Name,
                 ServiceType = s.ServiceType.ToString(),
                 Title = s.Title,
                 Description = s.Description,
@@ -63,7 +65,7 @@ namespace Kemet_Final_Project.Controllers
 
         #region Detials of service
         [HttpGet("{id}")]
-        public IActionResult ServiceDetails(int id)
+        public async Task<IActionResult> ServiceDetails(int id)
         {
             var service = _unitofWork.Services.GetServiceById(id);
             if (service == null)
@@ -89,13 +91,21 @@ namespace Kemet_Final_Project.Controllers
             };
 
             return Ok(serviceDto);
-        } 
+        }
         #endregion
 
         #region Add new service to database 
         [HttpPost]
         public async Task<IActionResult> AddNewServiceAsync(NewServiceDTO newServiceDTO)
         {
+            if (!ModelState.IsValid)
+            {
+                var errors = ModelState.Values
+                   .SelectMany(v => v.Errors)
+                   .Select(e => e.ErrorMessage);
+
+                return BadRequest(errors);
+            }
             Service newService = new Service()
             {
                 Name = newServiceDTO.Name,
@@ -138,11 +148,52 @@ namespace Kemet_Final_Project.Controllers
             //int result = await _unitofWork.SaveAsync();
             //return Ok(result > 0 ? "Now the service is Approved successfully" : "Sorry Not Saved");
             return NoContent();
-        } 
+        }
         #endregion
 
-            
         #region Search
+        [HttpGet("Search/{Keyword}")]
+
+        public async Task<IActionResult> SearchService(string? Keyword)
+        {
+            var services = _unitofWork.Services.GetAllServices();
+            if (!string.IsNullOrWhiteSpace(Keyword))
+            {
+                Keyword = Keyword.ToLower();
+                services = services.Where(s => ((!string.IsNullOrEmpty(s.Name) && s.Name.ToLower().Contains(Keyword)) || 
+                                                (!string.IsNullOrEmpty(s.Title) && s.Title.ToLower().Contains(Keyword)) ||
+                                                (s.PlaceTrips is not null&& s.PlaceTrips.Any(p => p.PlaceLocation.ToLower().Contains(Keyword))))).ToList();
+
+            }
+           
+            //add places or not???
+            var servicesDTO = services.Select(s => new ServiceDTO()
+            {
+                Name = s.Name,
+                Title= s.Title,
+                Price= s.Price,
+                Discount= s.Discount,
+                Description= s.Description,
+                Images = s.Images,
+                ServiceType=s.ServiceType.ToString(),
+            });
+
+            return Ok(servicesDTO);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         //public IActionResult ServiceSearch(string? ServiceSearchByName)
         //{
         //    IEnumerable<Service> services;
@@ -168,6 +219,39 @@ namespace Kemet_Final_Project.Controllers
         //    return Ok(servicesDTO);
 
         //} 
+        #endregion
+
+        #region TopRated Services Home Page
+        [HttpGet("TopRated")]
+        //one srvice -> many booking
+        //one booking -> one review
+        //one review -> one rating
+        public async Task<IActionResult> TopRatedServices()
+        {
+            var services = _unitofWork.Services.GetAllServices(true);
+            var topRatedServices = services.Where(s => s.Bookings.Any(b => b.Review != null))
+                                          .Select(s => new
+                                          {
+                                              service = s,
+                                              AverageRating = s.Bookings.Where(b => b.Review is not null)
+                                                                        .Average(b => b.Review.Rating)
+                                          })
+                                          .OrderByDescending(x => x.AverageRating) // Top rated first
+                                          .Take(5)
+                                          .Select(x => new ServiceTopRatedDTO
+                                          {
+                                              Name = x.service.Name,
+                                              Title = x.service.Title,
+                                              Price = x.service.Price,
+                                              Discount = x.service.Discount,
+                                              Description = x.service.Description,
+                                              Images = x.service.Images,
+                                              ServiceType = x.service.ServiceType.ToString(),
+                                              AverageRating = x.AverageRating
+                                          })
+                                         .ToList();
+            return Ok(topRatedServices);
+        }
         #endregion
 
     }

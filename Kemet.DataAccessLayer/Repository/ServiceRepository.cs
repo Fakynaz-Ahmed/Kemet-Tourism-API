@@ -19,9 +19,19 @@ namespace Kemet.DataAccessLayer.Repository
         {
         }
 
-        public IEnumerable<Service> GetAllServices()
+        public IEnumerable<Service> GetAllServices(bool IsTopRated= false)
         {
-            var services = _context.Set<Service>().ToList();
+            IEnumerable<Service> services;
+            if (IsTopRated)
+            {
+                services = _context.Set<Service>().Include(s => s.Bookings)
+                                                  .ThenInclude(b => b.Review).ToList();
+            }
+            else
+            {
+               services = _context.Set<Service>().ToList();
+
+            }
             return services;
         }
 
