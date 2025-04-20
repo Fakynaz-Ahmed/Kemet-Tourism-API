@@ -10,7 +10,7 @@ namespace Kemet.BusinessLayer.Interfaces
     public interface IServiceRepository : IRepository<Service>
     {
 
-        public IEnumerable<Service> GetAllServices();
+        public IEnumerable<Service> GetAllServices(bool IsTopRated = false);
         public Service? GetServiceById(int id);
 
         public void AddNewService(Service newService);
