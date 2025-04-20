@@ -16,40 +16,45 @@ namespace Kemet_Final_Project.Controllers
         {
             _unitOfWork = unitOfWork;
         }
-        [Authorize(Roles = "Admin")]
-        [HttpGet("AllBookings/Admin")]
-        public async Task<IActionResult> GetAllBookings()
+        [Authorize(Roles = "Admin,Tourist,Provider")]
+        [HttpGet("Bookings")]
+        public async Task<IActionResult> GetBookings(int pageNumber = 1, int pageSize = 10, DateTime? bookingDate = null)
         {
-            var bookings = await _unitOfWork.Bookings.GetAllWithServiceAndTouristAsync();
-            var bookingsDto = bookings.Select(b => new BookingReadDTO
+            var userRole = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Role)?.Value;
+            var userId = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+            var bookings = await _unitOfWork.Bookings.GetAllAsync();
+            if (userRole == "Tourist")
             {
-                Id = b.Id,
-                BookingDate = b.BookingDate,
-                ServiceName = b.Service != null ? b.Service.Name : "Unknown",
-                TouristName = b.Tourist != null ? b.Tourist.FirstName : "Unknown",
-                PricePerPerson = b.PricePerPerson,
-                Quantity = b.Quantity,
-            }).ToList();
-            return Ok(bookingsDto);
-        }
-
-
-        [Authorize(Roles ="Tourist")]
-        [HttpGet("MyBookings/Tourist")]
-        public async Task<IActionResult> GetMyBookings()
-        {
-            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            var bookings = await _unitOfWork.Bookings.GetBookingsForUserAsync(userId);
-            var bookingsDto = bookings.Select(b => new BookingReadDTO
+                bookings = bookings.Where(b => b.TouristId == userId);
+            }
+            else if (userRole == "Provider")
             {
-                Id = b.Id,
-                BookingDate = b.BookingDate,
-                ServiceName = b.Service?.Name,
-                TouristName = b.Tourist?.FirstName,
-                PricePerPerson = b.PricePerPerson,
-                Quantity = b.Quantity,
-            }).ToList();
-            return Ok(bookingsDto);
+                bookings = bookings.Where(b => b.Service != null && b.Service.ProviderId == userId);
+            }
+            if (bookingDate.HasValue)
+            {
+                bookings = bookings.Where(b => b.BookingDate.Date == bookingDate.Value.Date);
+            }
+            var totalRecords = bookings.Count();
+            var bookingsDto = bookings
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .Select(b => new BookingReadDTO
+                {
+                    Id = b.Id,
+                    BookingDate = b.BookingDate,
+                    ServiceName = b.Service?.Name ?? "Unknown",
+                    TouristName = b.Tourist?.FirstName ?? "Unknown",
+                    PricePerPerson = b.PricePerPerson,
+                    Quantity = b.Quantity,
+                }).ToList();
+            return Ok(new
+            {
+                PageNumber = pageNumber,
+                PageSize = pageSize,
+                TotalRecords = totalRecords,
+                Data = bookingsDto
+            });
         }
 
 
@@ -59,7 +64,7 @@ namespace Kemet_Final_Project.Controllers
             var bookings = await _unitOfWork.Bookings.GetWithDetailsByIdAsync(id);
             if (bookings == null)
                 return NotFound();
-            var bookingsDto =  new BookingReadDTO
+            var bookingsDto = new BookingReadDTO
             {
                 Id = bookings.Id,
                 BookingDate = bookings.BookingDate,
@@ -74,7 +79,7 @@ namespace Kemet_Final_Project.Controllers
         public async Task<IActionResult> CreateBooking([FromBody] BookingCreateDTO dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);  
+                return BadRequest(ModelState);
             var newBooking = new Booking
             {
                 BookingDate = dto.BookingDate,
@@ -85,7 +90,7 @@ namespace Kemet_Final_Project.Controllers
             };
             await _unitOfWork.Bookings.AddAsync(newBooking);
             await _unitOfWork.SaveAsync();
-            return CreatedAtAction(nameof(GetBookingById), new {id = newBooking.Id}, newBooking);
+            return CreatedAtAction(nameof(GetBookingById), new { id = newBooking.Id }, newBooking);
         }
 
     }
