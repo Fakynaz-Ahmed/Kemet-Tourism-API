@@ -37,5 +37,13 @@ namespace Kemet.DataAccessLayer.Repository
                 });
             return await result.Skip(skip).Take(take).ToListAsync();
         }
+
+        public Task<Post> GetPostWithReplies(int postId)
+        {
+            return _context.Posts.Include(p => p.User)
+                                .Include(p => p.Replies)
+                                .ThenInclude(p => p.User)
+                                .FirstOrDefaultAsync(p => p.Id == postId);
+        }
     }
 }

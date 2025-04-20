@@ -1,4 +1,5 @@
-﻿using Kemet.BusinessLayer.DTOs;
+﻿using Kemet.BusinessLayer.BusinessServices;
+using Kemet.BusinessLayer.DTOs;
 using Kemet.BusinessLayer.Interfaces;
 using Kemet.BusinessLayer.Models;
 using Kemet_Final_Project.DTOs;
@@ -54,19 +55,35 @@ namespace Kemet_Final_Project.Controllers
 
 
         [HttpGet("{id}")]
-        public async Task<ActionResult> GetPostDetails(int id)
+        public async Task<ActionResult<PostWithRepliesDTO>> GetPostDetails(int id)
         {
-            Post? post = await unitOfWork.Posts.FindAsync(p => p.Id == id, new string[] { "Replies" });
+            Post? post = await unitOfWork.Posts.GetPostWithReplies(id);
             if (post is null)
             {
                 return BadRequest();
             }
-            
-            return Ok();
+            PostWithRepliesDTO postWithRepliesDTO = new PostWithRepliesDTO
+            {
+                DetailedPost = new PostDTO
+                {
+                    AuthorId = post.UserId,
+                    Author = $"{post.User.FirstName} {post.User.LastName}",
+                    TimeAgo = DataAndTimeService.GetTimeAgo(post.PostDate),
+                    PostTitle = post.Title,
+                    NumberOfComments = post.Replies.Count
+                },
+                Replies = post.Replies.Select(p => new ReplyDTO
+                {
+                    Comment = p.ReplyComment,
+                    CommentedById = p.UserId,
+                    CommentedByName = $"{p.User.FirstName} {p.User.LastName}",
+                    TimeAgo = DataAndTimeService.GetTimeAgo(p.ReplyDate)
+                }).ToList()
+            };
+            return Ok(postWithRepliesDTO);
         }
 
         [HttpGet]
-        [AllowAnonymous]
         public async Task<ActionResult<AllPostsDTO>> GetAllPosts(int page = 1, int filter = 1)
         {
             int totalPosts = unitOfWork.Posts.Count();
