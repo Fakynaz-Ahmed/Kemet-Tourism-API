@@ -18,7 +18,7 @@ public class UnitofWork : IUnitofWork
         Messages = new Repository<Message>(_context);
         Payments = new Repository<Payment>(_context);
         Places = new Repository<Place>(_context);
-        PlaceTrips = new Repository<PlaceTrip>(_context);
+        PlaceTrips = new Repository<Place>(_context);
         Posts = new PostRepository(_context);
         Replies = new Repository<Reply>(_context);
         Projects = new Repository<Project>(_context);
@@ -37,7 +37,7 @@ public class UnitofWork : IUnitofWork
 
     public IRepository<Place> Places { get; }
 
-    public IRepository<PlaceTrip> PlaceTrips { get; }
+    public IRepository<Place> PlaceTrips { get; }
 
     public IPostRepository Posts { get; }
     public IRepository<Reply> Replies { get; }

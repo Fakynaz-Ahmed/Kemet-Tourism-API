@@ -40,7 +40,7 @@ namespace Kemet.DataAccessLayer.Repository
             //var service = _dbcontext.Set<Service>().Find(id);
             var service = _context.Services
                          .Include(s => s.Provider)
-                         .Include(s => s.PlaceTrips)
+                         .Include(s => s.Places)
                          .Include(s => s.Bookings)
                          .ThenInclude(b => b.Review)
                          .FirstOrDefault(s => s.Id == id);

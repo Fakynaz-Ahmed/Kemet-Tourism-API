@@ -22,6 +22,8 @@ namespace Kemet_Final_Project.Controllers
         }
         #endregion
 
+        //where (status -> accepted)
+        // info(3)
         #region GetAllService
         //{api/ServiceController}
         [HttpGet]
@@ -52,7 +54,6 @@ namespace Kemet_Final_Project.Controllers
             {
                 Name= s.Name,
                 ServiceType = s.ServiceType,
-                Title = s.Title,
                 Description = s.Description,
                 Price = s.Price,
                 Discount = s.Discount,
@@ -63,6 +64,8 @@ namespace Kemet_Final_Project.Controllers
         }
         #endregion
 
+        //where (status -> accepted)
+        // info(3)
         #region Detials of service
         [HttpGet("{id}")]
         public async Task<IActionResult> ServiceDetails(int id)
@@ -73,7 +76,6 @@ namespace Kemet_Final_Project.Controllers
             ServiceDetialsDTO serviceDto = new ServiceDetialsDTO()
             {
                 Name = service.Name,
-                Title = service.Title,
                 Description = service.Description,
                 Price = service.Price,
                 Discount = service.Discount,
@@ -85,7 +87,7 @@ namespace Kemet_Final_Project.Controllers
                 StartDate = service.StartDate,
                 EndDate = service.EndDate,
                 ProviderId = service.ProviderId,
-                Places = service.PlaceTrips.Select(s => s.PlaceLocation).ToList(),
+                Places = service.Places.Select(s => s.Location).ToList(),
                 //AverageRating=service.Bookings.Where(b=>b.Review != null).Average(b=> b.)
                 TotalReviews = service.Bookings.Count(b => b.Review != null),
             };
@@ -94,10 +96,10 @@ namespace Kemet_Final_Project.Controllers
         }
         #endregion
 
-
-        //id form token , add service type  // authorize
+        //Done
         #region Add new service to database 
         [HttpPost]
+        [Authorize(Roles ="Provider")]
         public async Task<IActionResult> AddNewServiceAsync(NewServiceDTO newServiceDTO)
         {
             if (!ModelState.IsValid)
@@ -110,7 +112,8 @@ namespace Kemet_Final_Project.Controllers
             }
             Service newService = new Service()
             {
-                Title = newServiceDTO.Title,
+                ProviderId = User.FindFirst(s => s.Type == ClaimTypes.NameIdentifier).Value,
+                Name = newServiceDTO.Name,
                 Description = newServiceDTO.Description,
                 Price = newServiceDTO.Price,
                 Discount = newServiceDTO.Discount,
@@ -118,16 +121,26 @@ namespace Kemet_Final_Project.Controllers
                 Amount = newServiceDTO.Amount,
                 StartDate = newServiceDTO.StartDate,
                 EndDate = newServiceDTO.EndDate,
-                ProviderId = newServiceDTO.ProviderId,
                 Images = newServiceDTO.Images,
-                PlaceTrips= newServiceDTO.PlaceTrips
+                ServiceType=newServiceDTO.ServiceType,              
+                Places = newServiceDTO.Places.Select(p => new Place()
+                {
+                    Location = p.Location,
+                    Order = p.Order,
+                }).ToList()
             };
+            foreach (var place in newService.Places)
+            {
+                place.Service = newService;
+            }
+
             _unitofWork.Services.AddNewService(newService);
             int result = await _unitofWork.SaveAsync();
             return Ok(result > 0 ? "Save Successfully" : "Do Not Save");
         }
         #endregion
 
+        //Done
         #region Approved Service
         [HttpPut("{id}")]
         [Authorize(Roles = "Admin")]
@@ -146,11 +159,10 @@ namespace Kemet_Final_Project.Controllers
             serviceById.Status = (Status)serviceStatus.StatusType;
             serviceById.RejectReason = serviceStatus.RejectReason;
             await _unitofWork.SaveAsync();
-            //int result = await _unitofWork.SaveAsync();
-            //return Ok(result > 0 ? "Now the service is Approved successfully" : "Sorry Not Saved");
             return NoContent();
         }
         #endregion
+
 
         #region Search
         [HttpGet("Search/{Keyword}")]
@@ -161,9 +173,8 @@ namespace Kemet_Final_Project.Controllers
             if (!string.IsNullOrWhiteSpace(Keyword))
             {
                 Keyword = Keyword.ToLower();
-                services = services.Where(s => ((!string.IsNullOrEmpty(s.Name) && s.Name.ToLower().Contains(Keyword)) || 
-                                                (!string.IsNullOrEmpty(s.Title) && s.Title.ToLower().Contains(Keyword)) ||
-                                                (s.PlaceTrips is not null&& s.PlaceTrips.Any(p => p.PlaceLocation.ToLower().Contains(Keyword))))).ToList();
+                services = services.Where(s => ((!string.IsNullOrEmpty(s.Name) && s.Name.ToLower().Contains(Keyword)) ||                                             
+                                                (s.Places is not null&& s.Places.Any(p => p.Location.ToLower().Contains(Keyword))))).ToList();
 
             }
            
@@ -171,7 +182,6 @@ namespace Kemet_Final_Project.Controllers
             var servicesDTO = services.Select(s => new ServiceDTO()
             {
                 Name = s.Name,
-                Title= s.Title,
                 Price= s.Price,
                 Discount= s.Discount,
                 Description= s.Description,
@@ -242,7 +252,6 @@ namespace Kemet_Final_Project.Controllers
                                           .Select(x => new ServiceTopRatedDTO
                                           {
                                               Name = x.service.Name,
-                                              Title = x.service.Title,
                                               Price = x.service.Price,
                                               Discount = x.service.Discount,
                                               Description = x.service.Description,
