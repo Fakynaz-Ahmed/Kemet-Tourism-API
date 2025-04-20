@@ -13,27 +13,18 @@ namespace Kemet.BusinessLayer.Models
         public ApplicationUser Provider{ get; set; }
 
         public ServiceType ServiceType { get; set; }
-
-        [MaxLength(255)]
-        public string Title { get; set; }
-
-        
+      
         [MaxLength(1000)]
         public string Description { get; set; }
 
-
         [Column(TypeName = "decimal(10,2)")]
         public decimal Price { get; set; }
-
         
         [MaxLength(1000)]
         public string Images { get; set; }  // يمكنك تغييرها إلى List<string> لو تستخدم JSON
         public Status Status { get; set; } = Status.Pending;
-
         public DateTime? StartDate { get; set; }
-
         public DateTime? EndDate { get; set; }
-
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         [Column(TypeName = "decimal(5,2)")]
@@ -45,7 +36,7 @@ namespace Kemet.BusinessLayer.Models
         
         public string? RejectReason { get; set; }
         public ICollection<Booking> Bookings { get; set; } = new HashSet<Booking>();
-        public ICollection<PlaceTrip> PlaceTrips { get; set; } = new HashSet<PlaceTrip>();
+        public ICollection<Place> Places { get; set; } = new HashSet<Place>();
 
     }
 }

@@ -283,34 +283,20 @@ namespace Kemet.DataAccessLayer.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Name")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                    b.Property<string>("Location")
+                        .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("Id");
-
-                    b.ToTable("Places");
-                });
-
-            modelBuilder.Entity("Kemet.BusinessLayer.Models.PlaceTrip", b =>
-                {
-                    b.Property<int>("PlaceId")
+                    b.Property<int>("Order")
                         .HasColumnType("int");
 
                     b.Property<int>("ServiceId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Order")
-                        .HasColumnType("int");
-
-                    b.Property<string>("PlaceLocation")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("PlaceId", "ServiceId");
+                    b.HasKey("Id");
 
                     b.HasIndex("ServiceId");
 
-                    b.ToTable("PlaceTrips");
+                    b.ToTable("Places");
                 });
 
             modelBuilder.Entity("Kemet.BusinessLayer.Models.Post", b =>
@@ -495,11 +481,6 @@ namespace Kemet.DataAccessLayer.Migrations
 
                     b.Property<int>("Status")
                         .HasColumnType("int");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
 
                     b.HasKey("Id");
 
@@ -739,21 +720,13 @@ namespace Kemet.DataAccessLayer.Migrations
                     b.Navigation("Tourist");
                 });
 
-            modelBuilder.Entity("Kemet.BusinessLayer.Models.PlaceTrip", b =>
+            modelBuilder.Entity("Kemet.BusinessLayer.Models.Place", b =>
                 {
-                    b.HasOne("Kemet.BusinessLayer.Models.Place", "Place")
-                        .WithMany("PlaceTrips")
-                        .HasForeignKey("PlaceId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("Kemet.BusinessLayer.Models.Service", "Service")
-                        .WithMany("PlaceTrips")
+                        .WithMany("Places")
                         .HasForeignKey("ServiceId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Place");
 
                     b.Navigation("Service");
                 });
@@ -920,11 +893,6 @@ namespace Kemet.DataAccessLayer.Migrations
                     b.Navigation("Messages");
                 });
 
-            modelBuilder.Entity("Kemet.BusinessLayer.Models.Place", b =>
-                {
-                    b.Navigation("PlaceTrips");
-                });
-
             modelBuilder.Entity("Kemet.BusinessLayer.Models.Post", b =>
                 {
                     b.Navigation("Replies");
@@ -934,7 +902,7 @@ namespace Kemet.DataAccessLayer.Migrations
                 {
                     b.Navigation("Bookings");
 
-                    b.Navigation("PlaceTrips");
+                    b.Navigation("Places");
                 });
 #pragma warning restore 612, 618
         }

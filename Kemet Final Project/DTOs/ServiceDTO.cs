@@ -7,10 +7,7 @@ namespace Kemet_Final_Project.DTOs
     public class ServiceDTO
     {
         public string Name { get; set; }=string.Empty;  
-        public string ServiceType { get; set; }=string.Empty;
-
-        [MaxLength(255)]
-        public string Title { get; set; }
+        public ServiceType ServiceType { get; set; }
 
         [MaxLength(1000)]
         public string Description { get; set; }
