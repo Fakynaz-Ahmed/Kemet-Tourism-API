@@ -51,7 +51,7 @@ namespace Kemet_Final_Project.Controllers
             var servicesDTO = services.Select(s => new ServiceDTO()
             {
                 Name= s.Name,
-                ServiceType = s.ServiceType.ToString(),
+                ServiceType = s.ServiceType,
                 Title = s.Title,
                 Description = s.Description,
                 Price = s.Price,
@@ -94,6 +94,8 @@ namespace Kemet_Final_Project.Controllers
         }
         #endregion
 
+
+        //id form token , add service type  // authorize
         #region Add new service to database 
         [HttpPost]
         public async Task<IActionResult> AddNewServiceAsync(NewServiceDTO newServiceDTO)
@@ -108,7 +110,6 @@ namespace Kemet_Final_Project.Controllers
             }
             Service newService = new Service()
             {
-                Name = newServiceDTO.Name,
                 Title = newServiceDTO.Title,
                 Description = newServiceDTO.Description,
                 Price = newServiceDTO.Price,
@@ -118,8 +119,8 @@ namespace Kemet_Final_Project.Controllers
                 StartDate = newServiceDTO.StartDate,
                 EndDate = newServiceDTO.EndDate,
                 ProviderId = newServiceDTO.ProviderId,
-                Images = newServiceDTO.Images
-
+                Images = newServiceDTO.Images,
+                PlaceTrips= newServiceDTO.PlaceTrips
             };
             _unitofWork.Services.AddNewService(newService);
             int result = await _unitofWork.SaveAsync();
@@ -175,7 +176,7 @@ namespace Kemet_Final_Project.Controllers
                 Discount= s.Discount,
                 Description= s.Description,
                 Images = s.Images,
-                ServiceType=s.ServiceType.ToString(),
+                ServiceType=s.ServiceType
             });
 
             return Ok(servicesDTO);

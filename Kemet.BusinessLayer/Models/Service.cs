@@ -7,7 +7,7 @@ namespace Kemet.BusinessLayer.Models
     public class Service
     {
         public int Id { get; set; }
-        public string Name { get; set; }
+        //public string Name { get; set; }
 
         public string ProviderId { get; set; }
         public ApplicationUser Provider{ get; set; }
