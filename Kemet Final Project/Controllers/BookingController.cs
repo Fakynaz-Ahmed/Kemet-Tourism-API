@@ -47,6 +47,7 @@ namespace Kemet_Final_Project.Controllers
                     TouristName = b.Tourist?.FirstName ?? "Unknown",
                     PricePerPerson = b.PricePerPerson,
                     Quantity = b.Quantity,
+                    Total = b.PricePerPerson * b.Quantity
                 }).ToList();
             return Ok(new
             {
@@ -72,20 +73,28 @@ namespace Kemet_Final_Project.Controllers
                 TouristName = bookings.Tourist != null ? bookings.Tourist.FirstName : "Unknown",
                 PricePerPerson = bookings.PricePerPerson,
                 Quantity = bookings.Quantity,
+                Total = bookings.PricePerPerson * bookings.Quantity
             };
             return Ok(bookingsDto);
         }
+        [Authorize(Roles = "Tourist")]
         [HttpPost("Create/Booking")]
         public async Task<IActionResult> CreateBooking([FromBody] BookingCreateDTO dto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var serviceRepo = _unitOfWork.Services;
+            var service = await serviceRepo.GetByIdAsync(dto.ServiceId);
+            if (service == null)
+                return NotFound("Service Not Found");
+
             var newBooking = new Booking
             {
                 BookingDate = dto.BookingDate,
                 ServiceId = dto.ServiceId,
-                TouristId = dto.TouristId,
-                PricePerPerson = dto.PricePerPerson,
+                TouristId = userId,
+                PricePerPerson = service.Price,
                 Quantity = dto.Quantity
             };
             await _unitOfWork.Bookings.AddAsync(newBooking);

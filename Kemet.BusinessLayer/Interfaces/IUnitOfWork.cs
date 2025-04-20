@@ -9,7 +9,6 @@ public interface IUnitofWork : IDisposable
     IBookingRepository Bookings { get; }
     IRepository<Chat> Chats { get; }
     IRepository<Message> Messages { get; }
-    IRepository<Payment> Payments { get; }
     IRepository<Place> Places { get; }
     IRepository<PlaceTrip> PlaceTrips { get; }
     IPostRepository Posts { get; }
@@ -17,6 +16,7 @@ public interface IUnitofWork : IDisposable
     IRepository<Project> Projects { get; }
     IRepository<Review> Reviews { get; }
     IServiceRepository Services { get; }
+    IPaymentRepository Payments { get; }
     IRepository<UserLanguage> UserLanguages { get; }
     Task<int> SaveAsync();
 }
