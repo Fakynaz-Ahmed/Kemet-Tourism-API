@@ -2,7 +2,6 @@
 {
     public class BookingCreateDTO
     {
-        public DateTime BookingDate { get; set; }
         public int ServiceId { get; set; }
         public int Quantity { get; set; }
     }

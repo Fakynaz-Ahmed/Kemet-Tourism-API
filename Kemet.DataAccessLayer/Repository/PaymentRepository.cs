@@ -54,7 +54,6 @@ namespace Kemet.DataAccessLayer.Repository
                 .Include(p => p.Booking)
                 .ThenInclude(b => b.Service)
                 .Include(p => p.Tourist)
-                .Include(p => p.Status)
                 .FirstOrDefaultAsync(p => p.Id == id);
         }
     }

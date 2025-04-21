@@ -4,6 +4,7 @@ using Kemet.BusinessLayer.Models;
 using Kemet_Final_Project.DTOs;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Kemet_Final_Project.Controllers
@@ -13,14 +14,16 @@ namespace Kemet_Final_Project.Controllers
     public class PaymentController : ControllerBase
     {
         private readonly IUnitofWork _unitofwork;
-        public PaymentController(IUnitofWork unitofwork)
+        private readonly UserManager<ApplicationUser> _userManager;
+        public PaymentController(IUnitofWork unitofwork, UserManager<ApplicationUser> userManager)
         {
             _unitofwork = unitofwork;
+            _userManager = userManager;
         }
 
         [Authorize(Roles = "Admin,Tourist,Provider")]
         [HttpGet("Payments")]
-        public async Task<IActionResult> GetAllPayments()
+        public async Task<IActionResult> GetAllPayments(int pageNumber = 1, int pageSize = 10, DateTime? startDate = null, DateTime? endDate = null)
         {
             var role = User.FindFirstValue(ClaimTypes.Role);
             var UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -42,20 +45,39 @@ namespace Kemet_Final_Project.Controllers
             {
                 return Forbid("Unauthorized Role");
             }
+
+            //Filter by date
+            if (startDate.HasValue)
+                payments = payments.Where(p => p.PaymentDate.Date >= startDate.Value.Date);
+            if (endDate.HasValue)
+                payments = payments.Where(p => p.PaymentDate <= endDate.Value.Date);
+            var totalCount = payments.Count();
+
+            //Pagination
+            payments = payments
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize);
+            
             var result = payments.Select(p => new PaymentReadDTO
             {
                 Id = p.Id,
                 TouristName = p.Tourist?.FirstName,
                 ServiceName = p.Booking?.Service?.Name,
                 TotalPrice = p.Booking?.PricePerPerson * p.Booking?.Quantity ?? 0,
-                PaymentMethod = p.PaymentMethod,
+                PaymentMethod = p.PaymentMethod.ToString(),
                 PaymentDate = p.PaymentDate,
-                Status = p.Status
+                Status = p.Status.ToString()
             }).ToList();
-            return Ok(result);
+            return Ok(new
+            {
+                totalCount,
+                pageNumber,
+                pageSize,
+                date = result
+            });
 
         }
-        [Authorize(Roles = "Tourist,Tourist,Provider")]
+        [Authorize(Roles = "Admin,Tourist,Provider")]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetPaymentById(int id)
         {
@@ -66,11 +88,11 @@ namespace Kemet_Final_Project.Controllers
             {
                 Id = payment.Id,
                 TouristName = payment.Tourist?.FirstName + payment.Tourist?.LastName,
-                ServiceName = payment.Booking?.Service?.Name,
+                ServiceName = payment.Booking?.Service?.Name ?? "Unknown",
                 TotalPrice = payment.Booking?.PricePerPerson * payment.Booking?.Quantity ?? 0,
-                PaymentMethod = payment.PaymentMethod,
+                PaymentMethod = payment.PaymentMethod.ToString(),
                 PaymentDate = payment.PaymentDate,
-                Status = payment.Status
+                Status = payment.Status.ToString()
             };
             return Ok(dto);
         }
@@ -81,22 +103,39 @@ namespace Kemet_Final_Project.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var tourist = await _userManager.FindByIdAsync(userId);
             var booking = await _unitofwork.Bookings.GetByIdAsync(dto.BookingId);
             if (booking == null)
                 return NotFound("Booking Not Found");
+            var service = await _unitofwork.Services.GetByIdAsync(booking.ServiceId);
             var totalPrice = booking.PricePerPerson * booking.Quantity;
             var payment = new Payment
             {
-                BookingId = dto.BookingId,
+                BookingId = booking.Id,
                 TouristId = userId,
                 PaymentMethod = dto.PaymentMethod,
-                TotalPrice = totalPrice,
+                TotalPrice = booking.PricePerPerson * booking.Quantity,
                 PaymentDate = DateTime.Now,
                 Status = Status.Pending
             };
             await _unitofwork.Payments.AddAsync(payment);
             await _unitofwork.SaveAsync();
-            return CreatedAtAction(nameof(GetPaymentById), new {id = payment.Id }, payment);
+            var result = new PaymentReadDTO
+            {
+                Id = payment.Id,
+                TouristName = tourist != null ? $"{tourist.FirstName}  {tourist.LastName}" : "Unknown",
+                ServiceName = service?.Name ?? "Unknown",
+                TotalPrice = payment.TotalPrice,
+                PaymentMethod = payment.PaymentMethod.ToString(),
+                PaymentDate = payment.PaymentDate,
+                Status = payment.Status.ToString()
+
+            };
+            return CreatedAtAction(nameof(GetPaymentById), new {id = payment.Id }, new
+            {
+                message = "Successful payment, Please wait admin approval",
+                data = result
+            });
 
         }
     }
