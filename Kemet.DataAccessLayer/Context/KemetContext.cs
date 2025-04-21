@@ -18,6 +18,7 @@ namespace Kemet.DataAccessLayer.Context
         public DbSet<Review> Reviews { get; set; }
         public DbSet<Service> Services { get; set; }
         public DbSet<UserLanguage> UserLanguages { get; set; }
+        public DbSet<UserConnetion> UserConnetions { get; set; }
 
         public KemetContext(DbContextOptions<KemetContext> options) : base(options) {}
         protected override void OnModelCreating(ModelBuilder builder)
