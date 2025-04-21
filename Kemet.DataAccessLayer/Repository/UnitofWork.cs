@@ -14,7 +14,7 @@ public class UnitofWork : IUnitofWork
         _context = context;
         Users = new Repository<ApplicationUser>(_context);
         Bookings = new BookingRepository(_context);
-        Chats = new Repository<Chat>(_context);
+        Chats = new ChatRepository(_context);
         Messages = new Repository<Message>(_context);
         Payments = new PaymentRepository(_context);
         Places = new Repository<Place>(_context);
@@ -29,7 +29,7 @@ public class UnitofWork : IUnitofWork
 
     public IRepository<ApplicationUser> Users { get; }
 
-    public IRepository<Chat> Chats { get; }
+    public IChatRepository Chats { get; }
 
     public IRepository<Message> Messages { get; }
 

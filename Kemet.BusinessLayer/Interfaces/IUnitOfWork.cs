@@ -7,7 +7,7 @@ public interface IUnitofWork : IDisposable
 {
     IRepository<ApplicationUser> Users { get; }
     IBookingRepository Bookings { get; }
-    IRepository<Chat> Chats { get; }
+    IChatRepository Chats { get; }
     IRepository<Message> Messages { get; }
     IRepository<Place> Places { get; }
     IRepository<Place> PlaceTrips { get; }
