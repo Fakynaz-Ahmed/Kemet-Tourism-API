@@ -10,7 +10,7 @@ public interface IUnitofWork : IDisposable
     IRepository<Chat> Chats { get; }
     IRepository<Message> Messages { get; }
     IRepository<Place> Places { get; }
-    IRepository<PlaceTrip> PlaceTrips { get; }
+    IRepository<Place> PlaceTrips { get; }
     IPostRepository Posts { get; }
     IRepository<Reply> Replies { get; }
     IRepository<Project> Projects { get; }
