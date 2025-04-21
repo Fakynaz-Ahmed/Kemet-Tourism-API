@@ -11,6 +11,7 @@ namespace Kemet.BusinessLayer.Interfaces
     {
         Task<IEnumerable<Payment>> GetPaymentsByTouristIdAsync(string touristId);
         Task<IEnumerable<Payment>>GetPaymentsByProviderIdAsync(string providerId);
+        Task<Payment> GetPaymentWithDetailsByIdAsync(int id);
         Task<IEnumerable<Payment>>GetAllWithDetailsAsync();
     }
 }

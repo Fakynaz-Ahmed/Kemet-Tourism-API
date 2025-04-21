@@ -48,5 +48,14 @@ namespace Kemet.DataAccessLayer.Repository
                 .Where(p => p.TouristId == touristId)
                 .ToListAsync();
         }
+        public async Task<Payment> GetPaymentWithDetailsByIdAsync(int id)
+        {
+            return await _context.Payments
+                .Include(p => p.Booking)
+                .ThenInclude(b => b.Service)
+                .Include(p => p.Tourist)
+                .Include(p => p.Status)
+                .FirstOrDefaultAsync(p => p.Id == id);
+        }
     }
 }

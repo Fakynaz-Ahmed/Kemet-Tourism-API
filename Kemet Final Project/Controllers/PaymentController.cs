@@ -55,14 +55,49 @@ namespace Kemet_Final_Project.Controllers
             return Ok(result);
 
         }
-        [Authorize(Roles = "Tourist")]
+        [Authorize(Roles = "Tourist,Tourist,Provider")]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetPaymentById(int id)
         {
-            var payment = await _unitofwork.Payments.GetByIdAsync(id);
-            if(payment == null)
+            var payment = await _unitofwork.Payments.GetPaymentWithDetailsByIdAsync(id);
+            if (payment == null)
                 return NotFound("Payment Not Found");
-            await _unitofwork.Context.Entry(payment).Reference(p => p.Tourist).LoadAsync();
+            var dto = new PaymentReadDTO
+            {
+                Id = payment.Id,
+                TouristName = payment.Tourist?.FirstName + payment.Tourist?.LastName,
+                ServiceName = payment.Booking?.Service?.Name,
+                TotalPrice = payment.Booking?.PricePerPerson * payment.Booking?.Quantity ?? 0,
+                PaymentMethod = payment.PaymentMethod,
+                PaymentDate = payment.PaymentDate,
+                Status = payment.Status
+            };
+            return Ok(dto);
+        }
+        [Authorize(Roles = "Tourist")]
+        [HttpPost("Create/Payment")]
+        public async Task<IActionResult> CreatePayment ([FromBody] PaymentCreateDTO dto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var booking = await _unitofwork.Bookings.GetByIdAsync(dto.BookingId);
+            if (booking == null)
+                return NotFound("Booking Not Found");
+            var totalPrice = booking.PricePerPerson * booking.Quantity;
+            var payment = new Payment
+            {
+                BookingId = dto.BookingId,
+                TouristId = userId,
+                PaymentMethod = dto.PaymentMethod,
+                TotalPrice = totalPrice,
+                PaymentDate = DateTime.Now,
+                Status = Status.Pending
+            };
+            await _unitofwork.Payments.AddAsync(payment);
+            await _unitofwork.SaveAsync();
+            return CreatedAtAction(nameof(GetPaymentById), new {id = payment.Id }, payment);
+
         }
     }
 }
