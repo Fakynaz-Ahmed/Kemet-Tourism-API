@@ -22,23 +22,30 @@ namespace Kemet_Final_Project.Controllers
         }
         #endregion
 
-        //where (status -> accepted)
-        // info(3)
+        
         #region GetAllService
-        //{api/ServiceController}
         [HttpGet]
-        //[Authorize]
+        [Authorize]
         //controller -> unitofwork -> repository-> dbcontext 
         public async Task<IActionResult> GetAllService()
         {
             IEnumerable<Service> services = new List<Service>();
             var userRole = User.FindFirst(ClaimTypes.Role)?.Value;
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-
-
+            IEnumerable<ServiceDTO> servicesDTO = new List<ServiceDTO>();
             if (userRole == "Tourist")
             {
-                services = _unitofWork.Services.GetAllServices().Where(s => s.Status == (Status)1); // (1)-> pending (not completing yet)
+                services = _unitofWork.Services.GetAllServices().Where(s => s.Status == (Status)2); // (1)-> pending (not completing yet)
+                servicesDTO = services.Select(s => new ServiceDTO()
+                {
+                    Name = s.Name,
+                    ServiceType = s.ServiceType,
+                    Description = s.Description,
+                    Price = s.Price,
+                    Discount = s.Discount,
+                    Images = s.Images,
+                });
+                return Ok(servicesDTO); 
             }
             else if (userRole == "Provider")
             {
@@ -47,27 +54,28 @@ namespace Kemet_Final_Project.Controllers
             else //if (userRole == "Admin")
             {
                 services = _unitofWork.Services.GetAllServices();
-
+               
             }
-
-            var servicesDTO = services.Select(s => new ServiceDTO()
+            servicesDTO = services.Select(s => new ServiceDTO()
             {
-                Name= s.Name,
+                Name = s.Name,
                 ServiceType = s.ServiceType,
                 Description = s.Description,
                 Price = s.Price,
                 Discount = s.Discount,
                 Images = s.Images,
+                Status = s.Status,
             });
             return Ok(servicesDTO);
+
 
         }
         #endregion
 
-        //where (status -> accepted)
-        // info(3)
+
         #region Detials of service
         [HttpGet("{id}")]
+        [Authorize]
         public async Task<IActionResult> ServiceDetails(int id)
         {
             var service = _unitofWork.Services.GetServiceById(id);
@@ -82,16 +90,32 @@ namespace Kemet_Final_Project.Controllers
                 Images = service.Images,
                 MinAge = service.MinAge,
                 Amount = service.Amount,
-                Status = service.Status.ToString(),
-                ServiceType = service.ServiceType.ToString(),
+                ServiceType = service.ServiceType,
                 StartDate = service.StartDate,
                 EndDate = service.EndDate,
-                ProviderId = service.ProviderId,
-                Places = service.Places.Select(s => s.Location).ToList(),
-                //AverageRating=service.Bookings.Where(b=>b.Review != null).Average(b=> b.)
+                ProviderName=service.Provider.UserName??"No Name",
+                //Places = service.Places.Select(s => s.Location).ToList(),
+                //AverageRating = service.Bookings.Where(b => b.Review != null).Average(b => b.),
                 TotalReviews = service.Bookings.Count(b => b.Review != null),
             };
-
+            //service -> places{
+            //                  location
+             //                   order
+               //                 id
+               //                  service
+            //                 }
+            //serviceDTO -> places{
+            //                    location
+            //                     order
+            //                     }
+            foreach(var place in service.Places)
+            {
+                serviceDto.Places.Add(new PlaceDTO()
+                {
+                     Location=place.Location,
+                      Order=place.Order
+                });
+            }
             return Ok(serviceDto);
         }
         #endregion
