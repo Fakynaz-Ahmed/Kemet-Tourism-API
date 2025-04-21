@@ -4,6 +4,7 @@ using Kemet.BusinessLayer.Models;
 using Kemet_Final_Project.DTOs;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
+using Microsoft.AspNetCore.Identity;
 
 namespace Kemet_Final_Project.Controllers
 {
@@ -12,9 +13,11 @@ namespace Kemet_Final_Project.Controllers
     public class BookingController : ControllerBase
     {
         private readonly IUnitofWork _unitOfWork;
-        public BookingController(IUnitofWork unitOfWork)
+        private readonly UserManager<ApplicationUser> _userManager;
+        public BookingController(IUnitofWork unitOfWork, UserManager<ApplicationUser> userManager)
         {
             _unitOfWork = unitOfWork;
+            _userManager = userManager;
         }
         [Authorize(Roles = "Admin,Tourist,Provider")]
         [HttpGet("Bookings")]
@@ -44,9 +47,10 @@ namespace Kemet_Final_Project.Controllers
                     Id = b.Id,
                     BookingDate = b.BookingDate,
                     ServiceName = b.Service?.Name ?? "Unknown",
-                    TouristName = b.Tourist?.FirstName ?? "Unknown",
+                    TouristName = b.Tourist?.FirstName + b.Tourist?.LastName ?? "Unknown",
                     PricePerPerson = b.PricePerPerson,
                     Quantity = b.Quantity,
+                    Total = b.PricePerPerson * b.Quantity
                 }).ToList();
             return Ok(new
             {
@@ -63,34 +67,60 @@ namespace Kemet_Final_Project.Controllers
         {
             var bookings = await _unitOfWork.Bookings.GetWithDetailsByIdAsync(id);
             if (bookings == null)
-                return NotFound();
+                return NotFound("Booking not found");
             var bookingsDto = new BookingReadDTO
             {
                 Id = bookings.Id,
                 BookingDate = bookings.BookingDate,
                 ServiceName = bookings.Service != null ? bookings.Service.Name : "Unknown",
-                TouristName = bookings.Tourist != null ? bookings.Tourist.FirstName : "Unknown",
+                TouristName = bookings.Tourist != null ? bookings.Tourist.FirstName + bookings.Tourist.LastName : "Unknown",
                 PricePerPerson = bookings.PricePerPerson,
                 Quantity = bookings.Quantity,
+                Total = bookings.PricePerPerson * bookings.Quantity
             };
             return Ok(bookingsDto);
         }
+        [Authorize(Roles = "Tourist")]
         [HttpPost("Create/Booking")]
         public async Task<IActionResult> CreateBooking([FromBody] BookingCreateDTO dto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
+
+            var service = await _unitOfWork.Services.GetByIdAsync(dto.ServiceId);
+            if (service == null)
+                return NotFound("Service Not Found");
+
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized("User not logged in");
+
+            var tourist = await _userManager.FindByIdAsync(userId);
+            if (tourist == null)
+                return NotFound("Tourist not found");
+
             var newBooking = new Booking
             {
-                BookingDate = dto.BookingDate,
+                BookingDate = DateTime.Now,
                 ServiceId = dto.ServiceId,
-                TouristId = dto.TouristId,
-                PricePerPerson = dto.PricePerPerson,
+                TouristId = userId,
+                PricePerPerson = service.Price,
                 Quantity = dto.Quantity
             };
             await _unitOfWork.Bookings.AddAsync(newBooking);
             await _unitOfWork.SaveAsync();
-            return CreatedAtAction(nameof(GetBookingById), new { id = newBooking.Id }, newBooking);
+       
+            var result = new BookingReadDTO
+            {
+                Id = newBooking.Id,
+                BookingDate = newBooking.BookingDate,
+                ServiceName = service?.Name ?? "Unknown",
+                TouristName = $"{tourist.FirstName} {tourist.LastName}",
+                PricePerPerson = newBooking.PricePerPerson,
+                Quantity = newBooking.Quantity,
+                Total = newBooking.PricePerPerson * newBooking.Quantity
+            };
+            return CreatedAtAction(nameof(GetBookingById), new { id = newBooking.Id }, result);
         }
 
     }
