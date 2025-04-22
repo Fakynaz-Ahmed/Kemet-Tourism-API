@@ -51,7 +51,7 @@ namespace Kemet_Final_Project.Controllers
             {
                 services = _unitofWork.Services.GetAllServices().Where(s => s.ProviderId == userId);
             }
-            else //if (userRole == "Admin")
+            else 
             {
                 services = _unitofWork.Services.GetAllServices();
                
@@ -99,20 +99,9 @@ namespace Kemet_Final_Project.Controllers
                 StartDate = service.StartDate,
                 EndDate = service.EndDate,
                 ProviderName=service.Provider.UserName??"No Name",
-                //Places = service.Places.Select(s => s.Location).ToList(),
-                //AverageRating = service.Bookings.Where(b => b.Review != null).Average(b => b.),
                 TotalReviews = service.Bookings.Count(b => b.Review != null),
             };
-            //service -> places{
-            //                  location
-             //                   order
-               //                 id
-               //                  service
-            //                 }
-            //serviceDTO -> places{
-            //                    location
-            //                     order
-            //                     }
+           
             foreach(var place in service.Places)
             {
                 serviceDto.Places.Add(new PlaceDTO()
@@ -276,7 +265,7 @@ namespace Kemet_Final_Project.Controllers
                                               AverageRating = s.Bookings.Where(b => b.Review is not null)
                                                                         .Average(b => b.Review.Rating)
                                           })
-                                          .OrderByDescending(x => x.AverageRating) // Top rated first
+                                          .OrderByDescending(x => x.AverageRating) 
                                           .Take(5)
                                           .Select(x => new ServiceTopRatedDTO
                                           {
