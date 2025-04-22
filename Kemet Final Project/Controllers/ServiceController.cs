@@ -23,11 +23,11 @@ namespace Kemet_Final_Project.Controllers
         #endregion
 
         
-        #region GetAllService
+        #region GetAllServices
         [HttpGet]
         [Authorize]
         //controller -> unitofwork -> repository-> dbcontext 
-        public async Task<IActionResult> GetAllService()
+        public async Task<IActionResult> GetAllService(int PageNumber =1 , int PageSize =3)
         {
             IEnumerable<Service> services = new List<Service>();
             var userRole = User.FindFirst(ClaimTypes.Role)?.Value;
@@ -66,6 +66,11 @@ namespace Kemet_Final_Project.Controllers
                 Images = s.Images,
                 Status = s.Status,
             });
+
+            servicesDTO= servicesDTO.Skip((PageNumber - 1)*PageSize)
+                                    .Take(PageSize)
+                                    .ToList();
+
             return Ok(servicesDTO);
 
 
@@ -202,7 +207,6 @@ namespace Kemet_Final_Project.Controllers
 
             }
            
-            //add places or not???
             var servicesDTO = services.Select(s => new ServiceDTO()
             {
                 Name = s.Name,
@@ -255,6 +259,7 @@ namespace Kemet_Final_Project.Controllers
 
         //} 
         #endregion
+
 
         #region TopRated Services Home Page
         [HttpGet("TopRated")]
