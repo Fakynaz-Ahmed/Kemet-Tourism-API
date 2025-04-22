@@ -14,9 +14,9 @@ public class UnitofWork : IUnitofWork
         _context = context;
         Users = new Repository<ApplicationUser>(_context);
         Bookings = new BookingRepository(_context);
-        Chats = new Repository<Chat>(_context);
+        Chats = new ChatRepository(_context);
         Messages = new Repository<Message>(_context);
-        Payments = new Repository<Payment>(_context);
+        Payments = new PaymentRepository(_context);
         Places = new Repository<Place>(_context);
         PlaceTrips = new Repository<Place>(_context);
         Posts = new PostRepository(_context);
@@ -29,11 +29,10 @@ public class UnitofWork : IUnitofWork
 
     public IRepository<ApplicationUser> Users { get; }
 
-    public IRepository<Chat> Chats { get; }
+    public IChatRepository Chats { get; }
 
     public IRepository<Message> Messages { get; }
 
-    public IRepository<Payment> Payments { get; }
 
     public IRepository<Place> Places { get; }
 
@@ -51,6 +50,9 @@ public class UnitofWork : IUnitofWork
     public IRepository<UserLanguage> UserLanguages { get; }
 
     public IBookingRepository Bookings { get; }
+
+    public IPaymentRepository Payments { get; }
+
     public void Dispose()
     {
         _context.Dispose();

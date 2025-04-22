@@ -489,6 +489,20 @@ namespace Kemet.DataAccessLayer.Migrations
                     b.ToTable("Services");
                 });
 
+            modelBuilder.Entity("Kemet.BusinessLayer.Models.UserConnetion", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ConnetionId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("UserId");
+
+                    b.ToTable("UserConnetions");
+                });
+
             modelBuilder.Entity("Kemet.BusinessLayer.Models.UserLanguage", b =>
                 {
                     b.Property<string>("UserId")
@@ -800,6 +814,17 @@ namespace Kemet.DataAccessLayer.Migrations
                     b.Navigation("Provider");
                 });
 
+            modelBuilder.Entity("Kemet.BusinessLayer.Models.UserConnetion", b =>
+                {
+                    b.HasOne("Kemet.BusinessLayer.Models.ApplicationUser", "User")
+                        .WithOne("UserConnetion")
+                        .HasForeignKey("Kemet.BusinessLayer.Models.UserConnetion", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Kemet.BusinessLayer.Models.UserLanguage", b =>
                 {
                     b.HasOne("Kemet.BusinessLayer.Models.ApplicationUser", "User")
@@ -879,6 +904,9 @@ namespace Kemet.DataAccessLayer.Migrations
                     b.Navigation("ReceiverChats");
 
                     b.Navigation("SenderChats");
+
+                    b.Navigation("UserConnetion")
+                        .IsRequired();
 
                     b.Navigation("UserLanguages");
                 });
