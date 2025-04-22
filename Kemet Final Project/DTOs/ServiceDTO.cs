@@ -23,6 +23,6 @@ namespace Kemet_Final_Project.DTOs
 
         [Column(TypeName = "decimal(5,2)")]
         public decimal? Discount { get; set; }
-          
+        public Status Status { get; set; }
     }
 }

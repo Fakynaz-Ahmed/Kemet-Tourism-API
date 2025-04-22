@@ -22,52 +22,65 @@ namespace Kemet_Final_Project.Controllers
         }
         #endregion
 
-        //where (status -> accepted)
-        // info(3)
-        #region GetAllService
-        //{api/ServiceController}
+        
+        #region GetAllServices
         [HttpGet]
-        //[Authorize]
+        [Authorize]
         //controller -> unitofwork -> repository-> dbcontext 
-        public async Task<IActionResult> GetAllService()
+        public async Task<IActionResult> GetAllService(int PageNumber =1 , int PageSize =3)
         {
             IEnumerable<Service> services = new List<Service>();
             var userRole = User.FindFirst(ClaimTypes.Role)?.Value;
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-
-
+            IEnumerable<ServiceDTO> servicesDTO = new List<ServiceDTO>();
             if (userRole == "Tourist")
             {
-                services = _unitofWork.Services.GetAllServices().Where(s => s.Status == (Status)1); // (1)-> pending (not completing yet)
+                services = _unitofWork.Services.GetAllServices().Where(s => s.Status == (Status)2); // (1)-> pending (not completing yet)
+                servicesDTO = services.Select(s => new ServiceDTO()
+                {
+                    Name = s.Name,
+                    ServiceType = s.ServiceType,
+                    Description = s.Description,
+                    Price = s.Price,
+                    Discount = s.Discount,
+                    Images = s.Images,
+                });
+                return Ok(servicesDTO); 
             }
             else if (userRole == "Provider")
             {
                 services = _unitofWork.Services.GetAllServices().Where(s => s.ProviderId == userId);
             }
-            else //if (userRole == "Admin")
+            else 
             {
                 services = _unitofWork.Services.GetAllServices();
-
+               
             }
-
-            var servicesDTO = services.Select(s => new ServiceDTO()
+            servicesDTO = services.Select(s => new ServiceDTO()
             {
-                Name= s.Name,
+                Name = s.Name,
                 ServiceType = s.ServiceType,
                 Description = s.Description,
                 Price = s.Price,
                 Discount = s.Discount,
                 Images = s.Images,
+                Status = s.Status,
             });
+
+            servicesDTO= servicesDTO.Skip((PageNumber - 1)*PageSize)
+                                    .Take(PageSize)
+                                    .ToList();
+
             return Ok(servicesDTO);
+
 
         }
         #endregion
 
-        //where (status -> accepted)
-        // info(3)
+
         #region Detials of service
         [HttpGet("{id}")]
+        [Authorize]
         public async Task<IActionResult> ServiceDetails(int id)
         {
             var service = _unitofWork.Services.GetServiceById(id);
@@ -82,16 +95,21 @@ namespace Kemet_Final_Project.Controllers
                 Images = service.Images,
                 MinAge = service.MinAge,
                 Amount = service.Amount,
-                Status = service.Status.ToString(),
-                ServiceType = service.ServiceType.ToString(),
+                ServiceType = service.ServiceType,
                 StartDate = service.StartDate,
                 EndDate = service.EndDate,
-                ProviderId = service.ProviderId,
-                Places = service.Places.Select(s => s.Location).ToList(),
-                //AverageRating=service.Bookings.Where(b=>b.Review != null).Average(b=> b.)
+                ProviderName=service.Provider.UserName??"No Name",
                 TotalReviews = service.Bookings.Count(b => b.Review != null),
             };
-
+           
+            foreach(var place in service.Places)
+            {
+                serviceDto.Places.Add(new PlaceDTO()
+                {
+                     Location=place.Location,
+                      Order=place.Order
+                });
+            }
             return Ok(serviceDto);
         }
         #endregion
@@ -178,7 +196,6 @@ namespace Kemet_Final_Project.Controllers
 
             }
            
-            //add places or not???
             var servicesDTO = services.Select(s => new ServiceDTO()
             {
                 Name = s.Name,
@@ -232,6 +249,7 @@ namespace Kemet_Final_Project.Controllers
         //} 
         #endregion
 
+
         #region TopRated Services Home Page
         [HttpGet("TopRated")]
         //one srvice -> many booking
@@ -247,7 +265,7 @@ namespace Kemet_Final_Project.Controllers
                                               AverageRating = s.Bookings.Where(b => b.Review is not null)
                                                                         .Average(b => b.Review.Rating)
                                           })
-                                          .OrderByDescending(x => x.AverageRating) // Top rated first
+                                          .OrderByDescending(x => x.AverageRating) 
                                           .Take(5)
                                           .Select(x => new ServiceTopRatedDTO
                                           {
