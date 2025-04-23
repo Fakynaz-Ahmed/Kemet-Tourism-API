@@ -13,7 +13,7 @@ public interface IUnitofWork : IDisposable
     IRepository<Place> PlaceTrips { get; }
     IPostRepository Posts { get; }
     IRepository<Reply> Replies { get; }
-    IRepository<Project> Projects { get; }
+    IProjectRepository Projects { get; }
     IRepository<Review> Reviews { get; }
     IServiceRepository Services { get; }
     IPaymentRepository Payments { get; }

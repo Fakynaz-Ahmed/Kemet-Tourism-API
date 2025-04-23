@@ -3,10 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Kemet.BusinessLayer.Models;
 
 namespace Kemet.BusinessLayer.Interfaces
 {
-    internal interface IProjectRepository
+    public interface IProjectRepository : IRepository<Project>
     {
+        Task<IEnumerable<Project>> GetAllWithUserAsync();
+        Task<Project> GetByIdWithUserAsync(int id);
     }
 }

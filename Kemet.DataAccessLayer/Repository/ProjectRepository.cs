@@ -7,6 +7,7 @@ using Kemet.BusinessLayer.Interfaces;
 using Kemet.BusinessLayer.Models;
 using Kemet.BusinessLayer.Repository;
 using Kemet.DataAccessLayer.Context;
+using Microsoft.EntityFrameworkCore;
 
 namespace Kemet.DataAccessLayer.Repository
 {
@@ -18,5 +19,18 @@ namespace Kemet.DataAccessLayer.Repository
             _context = context;
             
         }
+
+        public async Task<IEnumerable<Project>> GetAllWithUserAsync()
+        {
+            return await _context.Projects
+                .Include(p => p.User)
+                .ToListAsync();
+        }
+
+        public async Task<Project> GetByIdWithUserAsync(int id)
+        {
+            return await _context.Projects
+                .Include(p => p.User)
+                .FirstOrDefaultAsync(p => p.Id == id);
+        }
     }
-}
