@@ -14,7 +14,7 @@ public interface IUnitofWork : IDisposable
     IPostRepository Posts { get; }
     IRepository<Reply> Replies { get; }
     IRepository<Project> Projects { get; }
-    IRepository<Review> Reviews { get; }
+    IReviewRepository Reviews { get; }
     IServiceRepository Services { get; }
     IPaymentRepository Payments { get; }
     IRepository<UserLanguage> UserLanguages { get; }

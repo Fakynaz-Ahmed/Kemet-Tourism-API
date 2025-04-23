@@ -22,7 +22,7 @@ public class UnitofWork : IUnitofWork
         Posts = new PostRepository(_context);
         Replies = new Repository<Reply>(_context);
         Projects = new Repository<Project>(_context);
-        Reviews = new Repository<Review>(_context);
+        Reviews = new ReviewRepository(_context);
         Services = new ServiceRepository(_context);
         UserLanguages = new Repository<UserLanguage>(_context);
     }
@@ -43,7 +43,7 @@ public class UnitofWork : IUnitofWork
 
     public IRepository<Project> Projects { get; }
 
-    public IRepository<Review> Reviews { get; }
+    public IReviewRepository Reviews { get; }
 
     public IServiceRepository Services {  get; }
 
