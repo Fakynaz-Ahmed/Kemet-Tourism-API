@@ -30,6 +30,11 @@ public class Repository<T> : IRepository<T> where T : class
         return _context.Set<T>().Find(id);
     }
 
+    public T GetById(string id)
+    {
+        return _context.Set<T>().Find(id);
+    }
+
     public async Task<T> GetByIdAsync(int id)
     {
         return await _context.Set<T>().FindAsync(id);

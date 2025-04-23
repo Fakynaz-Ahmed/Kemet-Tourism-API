@@ -6,6 +6,7 @@ namespace Kemet.BusinessLayer.Interfaces;
 public interface IRepository<T> where T : class
 {
     T GetById(int id);
+    T GetById(string id);
     Task<T> GetByIdAsync(int id);
 
     IEnumerable<T> GetAll();
