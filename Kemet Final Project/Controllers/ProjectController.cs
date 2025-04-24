@@ -20,29 +20,24 @@ namespace Kemet_Final_Project.Controllers
             _unitOfWork = unitofWork;
 
         }
-        [Authorize(Roles = "Admin,Provider")]
-        [HttpGet("Projects")]
-        public async Task<IActionResult> GetAllProjects([FromQuery] int page = 1, [FromQuery] int pageSize = 10, [FromQuery] string? userId = null, [FromQuery] DateTime? date = null)
+        [Authorize(Roles = "Admin,Tourist,Provider")]
+        [HttpGet("AllProjects")]
+        public async Task<IActionResult> GetAllProjects([FromQuery] int page = 1, [FromQuery] int pageSize = 10, [FromQuery] DateTime? date = null)
         {
             var role = User.FindFirstValue(ClaimTypes.Role);
             var CurrentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             var projects = await _unitOfWork.Projects.GetAllWithUserAsync();
-            if (role == "Admin")
+
+            if (role == "Provider")
             {
-                if (!string.IsNullOrEmpty(userId))
-                {
-                    projects = projects.Where(p => p.UserId == userId);
-                }
-            }
-            else
-            {
-                projects = (await _unitOfWork.Projects.GetAllWithUserAsync()).Where(p => p.UserId == CurrentUserId);
+                projects = projects.Where(p => p.UserId == CurrentUserId);
             }
             if (date.HasValue)
             {
                 projects = projects.Where(p => p.UploadDate.Date == date.Value.Date);
             }
+            var totalCount = projects.Count();
             var result = projects.Skip((page - 1) * pageSize)
                 .Take(pageSize)
                 .Select(p => new ProjectReadDTO
@@ -58,18 +53,21 @@ namespace Kemet_Final_Project.Controllers
             {
                 Page = page,
                 PageSize = pageSize,
-                TotalCount = result.Count,
-                Date = result
+                TotalCount = totalCount,
+                Data = result
             });
         }
-        [Authorize(Roles = "Provider")]
+        [Authorize(Roles = "Admin,Provider")]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetProjectBuId(int id)
         {
+            var role = User.FindFirstValue(ClaimTypes.Role);
             var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var project = await _unitOfWork.Projects.GetByIdWithUserAsync(id);
-            if (project == null || project.UserId != currentUserId)
-                return NotFound("Project not found or unauthorized");
+            if (project == null)
+                return NotFound("Project not found.");
+            if (role == "Provider" && project.UserId != currentUserId)
+                return Forbid("Not Authorized");
             var result = new ProjectReadDTO
             {
                 Id = project.Id,
@@ -99,7 +97,7 @@ namespace Kemet_Final_Project.Controllers
             await _unitOfWork.SaveAsync();
             return Ok(new
             {
-                Message = "Project Creted Successfully",
+                Message = "Project Added Successfully",
                 Data = new
                 {
                     project.Id,
@@ -127,7 +125,7 @@ namespace Kemet_Final_Project.Controllers
             return Ok("Project Updated Successfully");
 
         }
-        [Authorize(Roles ="Admin,Provider")]
+        [Authorize(Roles = "Admin,Provider")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteProject(int id)
         {
@@ -143,6 +141,6 @@ namespace Kemet_Final_Project.Controllers
             return Ok("Project deleted successfully");
         }
 
-    } 
-        
+    }
+
 }

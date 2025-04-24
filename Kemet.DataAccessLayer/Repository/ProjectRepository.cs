@@ -14,10 +14,10 @@ namespace Kemet.DataAccessLayer.Repository
     public class ProjectRepository : Repository<Project>, IProjectRepository
     {
         private readonly KemetContext _context;
-        public ProjectRepository(KemetContext context) : base(context) 
+        public ProjectRepository(KemetContext context) : base(context)
         {
             _context = context;
-            
+
         }
 
         public async Task<IEnumerable<Project>> GetAllWithUserAsync()
@@ -34,3 +34,4 @@ namespace Kemet.DataAccessLayer.Repository
                 .FirstOrDefaultAsync(p => p.Id == id);
         }
     }
+}
