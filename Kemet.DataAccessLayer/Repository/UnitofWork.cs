@@ -21,7 +21,7 @@ public class UnitofWork : IUnitofWork
         PlaceTrips = new Repository<Place>(_context);
         Posts = new PostRepository(_context);
         Replies = new Repository<Reply>(_context);
-        Projects = new Repository<Project>(_context);
+        Projects = new ProjectRepository(_context);
         Reviews = new ReviewRepository(_context);
         Services = new ServiceRepository(_context);
         UserLanguages = new Repository<UserLanguage>(_context);
@@ -41,7 +41,7 @@ public class UnitofWork : IUnitofWork
     public IPostRepository Posts { get; }
     public IRepository<Reply> Replies { get; }
 
-    public IRepository<Project> Projects { get; }
+    public IProjectRepository Projects  { get; }
 
     public IReviewRepository Reviews { get; }
 

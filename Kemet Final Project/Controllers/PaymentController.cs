@@ -123,7 +123,6 @@ namespace Kemet_Final_Project.Controllers
             var result = new PaymentReadDTO
             {
                 Id = payment.Id,
-                TouristName = tourist != null ? $"{tourist.FirstName}  {tourist.LastName}" : "Unknown",
                 ServiceName = service?.Name ?? "Unknown",
                 TotalPrice = payment.TotalPrice,
                 PaymentMethod = payment.PaymentMethod.ToString(),
