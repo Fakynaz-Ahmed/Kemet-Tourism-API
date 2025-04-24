@@ -31,6 +31,8 @@ namespace Kemet.BusinessLayer.Models
         [ForeignKey("Approved")]
         public string? ApprovedBy { get; set; }
         public ApplicationUser Approved { get; set; }
+
+        public UserConnetion UserConnetion { get; set; }
         public ICollection<ApplicationUser> ApprovedUsers { get; set; } = new List<ApplicationUser>();
 
         //public ICollection<Service> ApprovedServices { get; set; } = new HashSet<Service>();

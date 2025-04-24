@@ -14,7 +14,7 @@ public class UnitofWork : IUnitofWork
         _context = context;
         Users = new Repository<ApplicationUser>(_context);
         Bookings = new BookingRepository(_context);
-        Chats = new Repository<Chat>(_context);
+        Chats = new ChatRepository(_context);
         Messages = new Repository<Message>(_context);
         Payments = new PaymentRepository(_context);
         Places = new Repository<Place>(_context);
@@ -22,14 +22,14 @@ public class UnitofWork : IUnitofWork
         Posts = new PostRepository(_context);
         Replies = new Repository<Reply>(_context);
         Projects = new ProjectRepository(_context);
-        Reviews = new Repository<Review>(_context);
+        Reviews = new ReviewRepository(_context);
         Services = new ServiceRepository(_context);
         UserLanguages = new Repository<UserLanguage>(_context);
     }
 
     public IRepository<ApplicationUser> Users { get; }
 
-    public IRepository<Chat> Chats { get; }
+    public IChatRepository Chats { get; }
 
     public IRepository<Message> Messages { get; }
 
@@ -43,7 +43,7 @@ public class UnitofWork : IUnitofWork
 
     public IProjectRepository Projects  { get; }
 
-    public IRepository<Review> Reviews { get; }
+    public IReviewRepository Reviews { get; }
 
     public IServiceRepository Services {  get; }
 
