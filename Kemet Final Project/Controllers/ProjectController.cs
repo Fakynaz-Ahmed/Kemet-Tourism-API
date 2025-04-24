@@ -22,7 +22,7 @@ namespace Kemet_Final_Project.Controllers
         }
         [Authorize(Roles = "Admin,Tourist,Provider")]
         [HttpGet("AllProjects")]
-        public async Task<IActionResult> GetAllProjects([FromQuery] int page = 1, [FromQuery] int pageSize = 10, [FromQuery] DateTime? date = null)
+        public async Task<IActionResult> GetAllProjects([FromQuery] int page = 1, [FromQuery] int pageSize = 10, [FromQuery] string? userId = null, [FromQuery] DateTime? date = null)
         {
             var role = User.FindFirstValue(ClaimTypes.Role);
             var CurrentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -32,6 +32,10 @@ namespace Kemet_Final_Project.Controllers
             if (role == "Provider")
             {
                 projects = projects.Where(p => p.UserId == CurrentUserId);
+            }
+            if (role == "Admin" && !string.IsNullOrWhiteSpace(userId))
+            {
+                projects = projects.Where(p => p.UserId == userId);
             }
             if (date.HasValue)
             {
