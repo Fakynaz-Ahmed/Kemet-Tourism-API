@@ -16,6 +16,7 @@ namespace Kemet.BusinessLayer.Interfaces
         public void AddNewService(Service newService);
 
         public void UpdateService(Service service);
+        public void DeleteService(Service service);
 
     }
 }

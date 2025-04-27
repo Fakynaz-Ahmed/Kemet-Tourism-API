@@ -184,7 +184,7 @@ namespace Kemet_Final_Project.Controllers
 
         #region Search
         [HttpGet("Search/{Keyword}")]
-
+        [Authorize]
         public async Task<IActionResult> SearchService(string? Keyword)
         {
             var services = _unitofWork.Services.GetAllServices();
@@ -279,6 +279,19 @@ namespace Kemet_Final_Project.Controllers
                                           })
                                          .ToList();
             return Ok(topRatedServices);
+        }
+        #endregion
+
+        #region Delete Service
+        [HttpDelete]
+        [Authorize(Roles ="Provider,Admin")]
+        public IActionResult DeleteSevice(int id)
+        {
+           var service = _unitofWork.Services.GetServiceById(id);
+            if (service == null) return NotFound();
+            _unitofWork.Services.DeleteService(service);
+            _unitofWork.SaveAsync();
+            return Ok("This Service Is Deleted Successfully");
         }
         #endregion
 

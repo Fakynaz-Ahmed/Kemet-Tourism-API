@@ -57,6 +57,11 @@ namespace Kemet.DataAccessLayer.Repository
         {
             _context.Update(service);
         }
+
+        public void DeleteService(Service service)
+        {
+            _context.Remove(service);   
+        }
     }
 
 }
