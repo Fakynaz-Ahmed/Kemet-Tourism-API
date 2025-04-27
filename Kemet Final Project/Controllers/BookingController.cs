@@ -115,7 +115,6 @@ namespace Kemet_Final_Project.Controllers
                 Id = newBooking.Id,
                 BookingDate = newBooking.BookingDate,
                 ServiceName = service?.Name ?? "Unknown",
-                TouristName = $"{tourist.FirstName} {tourist.LastName}",
                 PricePerPerson = newBooking.PricePerPerson,
                 Quantity = newBooking.Quantity,
                 Total = newBooking.PricePerPerson * newBooking.Quantity
